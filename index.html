@@ -2015,7 +2015,7 @@ $('zipBtn').onclick=function(){
     $('zip').value=d.zonecode;$('addr1').value=(d.roadAddress||d.jibunAddress)+(d.buildingName?' ('+d.buildingName+')':'');
     fail('addr1','');show('post',false);$('addr2').focus()}}).embed($('postBox'))}
   if(window.daum&&daum.Postcode)return open();
-  var s=el('script');s.src='https://t1.daumcdn.net/mapjsapi/bundle/postcode/prod/postcode.v2.js';s.onload=open;
+  var s=el('script');s.src='https://t1.kakaocdn.net/mapjsapi/bundle/postcode/prod/postcode.v2.js';s.onload=open;
   s.onerror=function(){toast('주소 검색이 열리지 않습니다. 직접 적어 주세요.');$('addr1').focus()};document.head.appendChild(s);
 };
 $('postX').onclick=function(){show('post',false)};

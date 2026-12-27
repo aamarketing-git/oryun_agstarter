@@ -2,6 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
+<!-- 오륜미네랄 대리점 통합 주문서 v8 (2026-12-28) · USDT 소수점 첫째 자리 무조건 올림 -->
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
 <title>오륜미네랄 대리점 통합 주문서</title>
@@ -10,7 +11,7 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="오륜미네랄 대리점 통합 주문서">
 <meta property="og:description" content="오륜미네랄 대리점 자격 취득 및 재주문 통합 주문서입니다.">
-<meta property="og:image" content="https://oryunagstarter.vercel.app/og-luxury.jpg">
+<meta property="og:image" content="https://oryunagstarter.vercel.app/og-luxury.jpg?v=8">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -2005,8 +2006,10 @@ function $(id){return document.getElementById(id)}
 function show(id,on){var e=typeof id==='string'?$(id):id;if(e)e.hidden=!on}
 function won(n){return Number(n).toLocaleString('ko-KR')+'원'}
 function man(n){var m=Number(n)/10000;return m.toLocaleString('ko-KR',{maximumFractionDigits:1})+'만 원'}
-function tether(n){return Number(n).toLocaleString('ko-KR',{minimumFractionDigits:2,maximumFractionDigits:2})}
-function usdt(krw,r){return Math.ceil(krw/r*100-1e-6)/100}
+/* USDT 금액은 소수점 첫째 자리까지, 둘째 자리 이하는 무조건 올림(ceil) — 222.50→222.5 · 222.51→222.6 (부동소수점 오차는 1e-8 단위에서 먼저 반올림) */
+function ceil1(n){return Math.ceil(Math.round(Number(n)*1e8)/1e7)/10}
+function tether(n){return Number(ceil1(n)).toLocaleString('ko-KR',{minimumFractionDigits:1,maximumFractionDigits:1})}
+function usdt(krw,r){return ceil1(krw/r)}
 function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
 var store={
   get:function(k){try{return JSON.parse(localStorage.getItem('oryun-unified-'+k))}catch(e){return null}},
@@ -2101,7 +2104,7 @@ function Panel(prefix,mode){
     E('SQty').textContent=qty.toLocaleString()+'병 × '+won(cfg.unitPrice);
     E('SKrw').textContent=won(krw);
     E('SRate').textContent=r?'1 USDT = '+won(r):'시세 확인 전';E('RLabel').textContent=quote?'확정한 시세':'적용 시세';
-    var ut=r?usdt(krw,r):0,k30=Math.round(krw*0.3),k70=krw-k30,u30=r?Math.round(ut*0.3*100)/100:0,u70=r?Math.round((ut-u30)*100)/100:0;
+    var ut=r?usdt(krw,r):0,k30=Math.round(krw*0.3),k70=krw-k30,u30=r?usdt(k30,r):0,u70=r?usdt(k70,r):0;
     E('SLabel').textContent=(quote?'확정된 회사 송금 금액 ('+man(k30).replace(' ','')+')':'회사 송금 금액 ('+man(k30)+' · 미네랄 주문)');
     E('SUsdt').firstChild.nodeValue=r?tether(u30):'– ';
     E('SKrw30').textContent=won(k30)+' 상당';
@@ -2137,7 +2140,7 @@ function Panel(prefix,mode){
   }
   E('LockBtn').onclick=relock;E('ReBtn').onclick=relock;E('ReBtn2').onclick=relock;
   E('CpAddr').onclick=function(){copy(cfg.wallet,'입금 주소를')};
-  E('CpAmt').onclick=function(){var ut=usdt(qty*cfg.unitPrice,quote.rate),u30=Math.round(ut*0.3*100)/100;copy(u30.toFixed(2),'회사 송금 금액을')};
+  E('CpAmt').onclick=function(){var krw=qty*cfg.unitPrice,u30=usdt(Math.round(krw*0.3),quote.rate);copy(u30.toFixed(1),'회사 송금 금액을')};
 
   function help(m){E('UnitHelp').textContent=m||unit().toLocaleString()+'병('+won(unit()*cfg.unitPrice)+') 단위로 주문합니다. 직접 적거나 버튼을 누르세요.'}
   function setQty(n,typed){qty=fit(n);store.set('n'+SKEY,qty);
@@ -2185,8 +2188,8 @@ function Panel(prefix,mode){
   function send(data){
     busy=true;store.set('p'+SKEY,data);var b=E('Submit'),r=$('resend');b.disabled=true;r.disabled=true;b.textContent='접수하는 중입니다…';E('SendErr').textContent='';
     callRetry('order',data,2).then(function(j){
-      var okK=(j.companyKrw!=null)?j.companyKrw:Math.round((j.qty!=null?j.qty:data.qty)*cfg.unitPrice*0.3);
-      var okU=(j.companyUsdt!=null)?j.companyUsdt:Math.round(usdt((j.qty!=null?j.qty:data.qty)*cfg.unitPrice,data.quote.rate)*0.3*100)/100;
+      var okQty=(j.qty!=null?j.qty:data.qty),okK=(j.companyKrw!=null)?j.companyKrw:Math.round(okQty*cfg.unitPrice*0.3);
+      var okU=(j.companyUsdt!=null)?j.companyUsdt:usdt(okK,data.quote.rate);
       store.set('p'+SKEY,null);store.set('q'+SKEY,null);store.set('n'+SKEY,null);quote=null;
       showDone(j,okK,okU,data);
     }).catch(function(e){

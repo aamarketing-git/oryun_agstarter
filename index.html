@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
 <title>오륜미네랄 대리점 스타트 주문서</title>
-<meta name="description" content="대리점 1,000만원 신청 주문서입니다. (회원 700만원 DM 스테이킹 + 300만원 상당 테더 미네랄 주문)">
+<meta name="description" content="대리점 자격 취득 신청서입니다. 총 1,000만원 중 700만원은 본인 지갑에 DM 스테이킹하고, 300만원 상당 USDT만 회사로 송금해 미네랄을 주문합니다.">
 <meta property="og:url" content="https://oryunagstarter.vercel.app/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="오륜미네랄 대리점 스타트 주문서">
-<meta property="og:description" content="대리점 1,000만원 신청 주문서입니다. (회원 700만원 DM 스테이킹 + 300만원 상당 테더 미네랄 주문)">
+<meta property="og:description" content="대리점 자격 취득 신청서입니다. 총 1,000만원 중 700만원은 본인 지갑에 DM 스테이킹하고, 300만원 상당 USDT만 회사로 송금해 미네랄을 주문합니다.">
 <meta property="og:image" content="https://oryunagstarter.vercel.app/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -62,13 +62,14 @@ header :focus-visible{outline-color:#fff}
 .total span{display:block;color:var(--sub);font-size:15.5px}
 .total strong{font-size:36px;line-height:1.2;font-weight:800;letter-spacing:-.02em;color:var(--deep);font-variant-numeric:tabular-nums}
 .total strong small{font-size:19px;letter-spacing:0;margin-left:5px}
+.total em.tsub{display:block;font-style:normal;font-size:14.5px;line-height:1.4;font-weight:700;color:#6b2f6e;margin-top:2px}
 .split{border:1.5px solid #d3bce8;background:#f7f1fc;border-radius:10px;padding:2px 13px;margin-top:12px}
 .split .sr{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;column-gap:8px;padding:9px 0}
-.split .sr+.sr{border-top:1px dashed #d3bce8}
 .split .sl{flex:1 1 auto;font-size:15px;line-height:1.45;font-weight:700;color:var(--ink)}
 .split .sl .sub{font-weight:600;color:#6b2f6e;white-space:nowrap}
 .split strong{flex:none;margin-left:auto;font-size:18px;line-height:1.3;font-weight:800;color:#411a44;font-variant-numeric:tabular-nums;white-space:nowrap}
 .split strong small{font-size:11.5px;font-weight:700;letter-spacing:0;margin-left:4px}
+.split .snote{margin:0;padding:9px 0 11px;border-top:1px dashed #d3bce8;font-size:13.5px;line-height:1.5;font-weight:600;color:#5a4260}
 .sum+.btn,.sum+.help{margin-top:14px}
 .qty{display:flex;align-items:center;gap:12px;margin-bottom:12px}
 .qty button{width:56px;height:56px;border-radius:12px;border:1.5px solid var(--main);background:#fff;color:var(--main);font-size:28px;line-height:1;font-weight:700;cursor:pointer}
@@ -126,6 +127,7 @@ footer p{margin:10px 0 0}
 .rate .rt{display:flex;justify-content:space-between;align-items:center;gap:10px}.rate h2{margin:0;font-size:18px}.rate .big{font-size:29px;font-weight:800;color:var(--deep);font-variant-numeric:tabular-nums;margin-top:6px}.rate .help{margin:0 0 6px}
 .must{border:2px solid var(--err);border-radius:10px;padding:2px 14px 12px;margin:14px 0 4px;background:#fff}.must h3{color:var(--err);margin-top:10px}
 .pay{margin-top:20px;text-align:center}.pay h3{margin:0;font-size:19px;font-weight:800}.pay .help{margin:2px 0 8px}.pay #payHelp{margin:12px 0 0}.pay .addr{text-align:left}
+.pay .payamt{margin:2px 0 10px;padding:9px 11px;border-radius:9px;background:var(--soft);color:var(--deep);font-weight:800;font-size:15.5px;line-height:1.45}
 .hero{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
 #mascot{flex:none;width:164px;border:0;background:none;padding:0;color:#fff;cursor:pointer;font-weight:700;font-size:15.5px}
 #mascot img{display:block;width:100%;height:auto}
@@ -143,7 +145,7 @@ footer p{margin:10px 0 0}
 <header><div class="wrap">
   <div class="hero"><div><h1>오륜미네랄<br>대리점 스타트<br>주문서</h1></div>
   <button type="button" id="mascot" aria-label="음성 안내 듣기"><img src="mascot.webp" alt="오륜미네랄 병을 든 물방울 캐릭터" width="480" height="482"><span id="mascotSay">눌러서 듣기</span></button></div>
-  <p>대리점 1,000만원 신청 주문서입니다. (회원 700만원 DM 스테이킹 + 300만원 상당 테더 미네랄 주문)</p>
+  <p>대리점 자격 취득 신청서입니다. 총 1,000만원 중 700만원은 본인 지갑에 DM 스테이킹하고, 300만원 상당 USDT만 회사로 송금해 미네랄을 주문합니다.</p>
   <div class="tabs" role="tablist">
     <button type="button" role="tab" id="tabOrder" aria-selected="true">주문하기</button>
     <button type="button" role="tab" id="tabFind" aria-selected="false">주문·배송 조회</button>
@@ -176,11 +178,11 @@ footer p{margin:10px 0 0}
       <label class="f" for="krwIn">주문 금액</label>
       <span class="unit"><input type="text" inputmode="numeric" id="krwIn" autocomplete="off"><i>원</i></span>
       <p class="help" id="unitHelp" role="status"></p><br>
-      <div class="sum"><dl><dt>수량</dt><dd id="sQty">–</dd><dt>주문 금액</dt><dd id="sKrw">–</dd><dt id="rLabel">적용 시세</dt><dd id="sRate">–</dd></dl>
-        <div class="total"><span id="sLabel">지금 시세로 보낼 금액</span><strong id="sUsdt">–<small>USDT</small></strong></div>
+      <div class="sum"><dl><dt>수량</dt><dd id="sQty">–</dd><dt>총 주문 금액</dt><dd id="sKrw">–</dd><dt id="rLabel">적용 시세</dt><dd id="sRate">–</dd></dl>
+        <div class="total"><span id="sLabel">회사 송금 금액 (300만 원 · 미네랄 주문)</span><strong id="sUsdt">–<small>USDT</small></strong><em class="tsub" id="sKrw30">–</em></div>
         <div class="split" id="splitBox">
-          <div class="sr"><span class="sl">미네랄 구매 <span class="sub">(30% · <span id="sKrw30">–</span>)</span></span><strong id="sUsdt30">–<small>USDT</small></strong></div>
-          <div class="sr"><span class="sl">DM 스테이킹 <span class="sub">(70% · <span id="sKrw70">–</span>)</span></span><strong id="sUsdt70">–<small>USDT</small></strong></div>
+          <div class="sr"><span class="sl"><span id="sSplitLabel">본인 DM 스테이킹</span> <span class="sub" id="sSplitSub">(700만 원 · 회사 송금 X)</span></span><strong id="sStakeUsdt">–<small>USDT</small></strong></div>
+          <p class="snote" id="splitNote">700만원은 본인 지갑에 직접 스테이킹하시고, 아래에 그 주소만 입력해 주세요. (총 1,000만원 합계: – USDT)</p>
         </div></div>
       <button type="button" class="btn" id="lockBtn">이 시세로 금액 확정하기</button>
       <p class="help" id="lockHelp" hidden>확정하면 그 시세가 30분 동안 유지됩니다.</p>
@@ -193,6 +195,7 @@ footer p{margin:10px 0 0}
       <div class="pay" id="payBox">
         <h3>테더(USDT) 입금 주소</h3>
         <p class="help">BNB 체인 · BEP20</p>
+        <p class="payamt" id="payAmt" hidden></p>
         <div class="qr" id="qr" role="img" aria-label="입금 주소 QR 코드"></div>
         <div class="addr mono" id="payAddr"></div>
         <div class="copy"><button type="button" class="btn small" id="cpAddr">주소 복사</button><button type="button" class="btn line small" id="cpAmt" hidden>금액 복사</button></div>
@@ -204,10 +207,10 @@ footer p{margin:10px 0 0}
     <section class="card"><h2><span class="n">2</span>송금 내역 적기</h2>
       <label class="f" for="stake">700만원 DM 스테이킹 주소 (재주문 인증코드)</label>
       <textarea id="stake" class="mono" rows="2" placeholder="0x…" autocomplete="off" spellcheck="false"></textarea>
-      <p class="help">이 주소가 이후 대리점 재주문(20병·100만원 단위)의 인증코드로 쓰입니다.</p>
-      <label class="f" for="txid">TxID (거래번호)</label>
+      <p class="help">회사 송금 주소가 아닌, 700만원을 직접 스테이킹한 본인 지갑 주소입니다. 이후 대리점 재주문(20병·100만원 단위) 인증코드로 쓰입니다.</p>
+      <label class="f" for="txid">300만원 송금 TxID</label>
       <textarea id="txid" class="mono" rows="3" placeholder="0x…" autocomplete="off" spellcheck="false"></textarea>
-      <p class="help">송금한 거래소나 지갑의 출금 내역에서 복사해 주세요. Hash, 트랜잭션 ID라고도 합니다.</p>
+      <p class="help">회사 지갑으로 300만원 상당 USDT를 보낸 거래번호(TxID)를 붙여넣어 주세요.</p>
     </section>
 
     <section class="card"><h2><span class="n">3</span>배송받을 곳</h2>
@@ -1889,6 +1892,7 @@ var cfg={unitPrice:50000,firstQty:200,agencyUnit:20,quoteMinutes:30,wallet:'0xf8
 function $(id){return document.getElementById(id)}
 function show(id,on){$(id).hidden=!on}
 function won(n){return Number(n).toLocaleString('ko-KR')+'원'}
+function man(n){var m=Number(n)/10000;return m.toLocaleString('ko-KR',{maximumFractionDigits:1})+'만 원'}
 function tether(n){return Number(n).toLocaleString('ko-KR',{minimumFractionDigits:2,maximumFractionDigits:2})}
 function usdt(krw,r){return Math.ceil(krw/r*100-1e-6)/100}
 function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
@@ -1945,12 +1949,16 @@ function draw(){
   $('sQty').textContent=qty.toLocaleString()+'병 × '+won(cfg.unitPrice);
   $('sKrw').textContent=won(krw);
   $('sRate').textContent=r?'1 USDT = '+won(r):'시세 확인 전';$('rLabel').textContent=quote?'확정한 시세':'적용 시세';
-  $('sLabel').textContent=quote?'확정된 송금 금액':'지금 시세로 보낼 금액';
   var ut=r?usdt(krw,r):0,k30=Math.round(krw*0.3),k70=krw-k30,u30=r?Math.round(ut*0.3*100)/100:0,u70=r?Math.round((ut-u30)*100)/100:0;
-  $('sUsdt').firstChild.nodeValue=r?tether(ut):'– ';
-  $('sKrw30').textContent=won(k30);$('sKrw70').textContent=won(k70);
-  $('sUsdt30').firstChild.nodeValue=r?tether(u30):'– ';
-  $('sUsdt70').firstChild.nodeValue=r?tether(u70):'– ';
+  $('sLabel').textContent=(quote?'확정된 회사 송금 금액 ('+man(k30).replace(' ','')+')':'회사 송금 금액 ('+man(k30)+' · 미네랄 주문)');
+  $('sUsdt').firstChild.nodeValue=r?tether(u30):'– ';
+  $('sKrw30').textContent=won(k30)+' 상당';
+  $('sSplitLabel').textContent='본인 DM 스테이킹';
+  $('sSplitSub').textContent='('+man(k70)+' · 회사 송금 X)';
+  $('sStakeUsdt').firstChild.nodeValue=r?tether(u70):'– ';
+  $('splitNote').textContent=man(k70).replace(' ','')+'은 본인 지갑에 직접 스테이킹하시고, 아래에 그 주소만 입력해 주세요. (총 '+man(krw).replace(' ','')+' 합계: '+(r?tether(ut):'–')+' USDT)';
+  $('payAmt').textContent=r?'위 '+man(k30).replace(' ','')+' 상당 USDT('+tether(u30)+' USDT)만 아래 회사 지갑으로 보내 주세요.':'금액이 표시되면 그 금액만 아래 회사 지갑으로 보내 주세요.';
+  show('payAmt',!!quote);
   show('lockBtn',!quote);show('lockHelp',!quote&&!!cfg.wallet);show('pay',!!quote);
   show('noWallet',!cfg.wallet);address();
 }
@@ -1978,7 +1986,7 @@ function relock(){
     .finally(function(){bs.forEach(function(b){b.disabled=false})});
 }
 $('cpAddr').onclick=function(){copy(cfg.wallet,'입금 주소를')};
-$('cpAmt').onclick=function(){copy(usdt(qty*cfg.unitPrice,quote.rate).toFixed(2),'금액을')};
+$('cpAmt').onclick=function(){var ut=usdt(qty*cfg.unitPrice,quote.rate),u30=Math.round(ut*0.3*100)/100;copy(u30.toFixed(2),'회사 송금 금액을')};
 
 /* 대리점 확인 · 수량 */
 function useAgent(on){show('agentAsk',!on);show('agentOk',on)}
@@ -2059,8 +2067,9 @@ $('form').onsubmit=function(ev){
 function send(data){
   busy=true;store.set('pending',data);var b=$('submit'),r=$('resend');b.disabled=r.disabled=true;b.textContent='접수하는 중입니다…';$('sendErr').textContent='';
   callRetry('order',data,2).then(function(j){
+    var okK=Math.round(j.qty*cfg.unitPrice*0.3),okU=Math.round(usdt(j.qty*cfg.unitPrice,data.quote.rate)*0.3*100)/100;
     store.set('pending',null);store.set('quote',null);store.set('qty',null);quote=null;
-    $('okNo').textContent=j.orderNo;$('okSum').textContent=j.qty.toLocaleString()+'병 · '+won(j.krw)+' · '+tether(j.usdt)+' USDT';
+    $('okNo').textContent=j.orderNo;$('okSum').textContent=j.qty.toLocaleString()+'병 · 회사 송금 '+won(okK)+' · '+tether(okU)+' USDT';
     $('fTx').value=data.txid;show('form',false);show('pendingBox',false);show('done',true);tab(false);window.scrollTo(0,0);
   }).catch(function(e){
     if(!e.retry)store.set('pending',null);

@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<!-- 오륜미네랄 대리점 통합 주문서 v12 (2026-12-28) · 부분출고(10병 단위)·결제수단별 금액·부분결제·누적 조회 -->
+<!-- 오륜미네랄 대리점 통합 주문서 v13 (2026-12-28) · 3탭 조회: 1,000만 기준 결제(현금·카드·테더)·대리점 확정·출고내역 연동 -->
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
 <title>오륜미네랄 대리점 통합 주문서</title>
@@ -11,7 +11,7 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="오륜미네랄 대리점 통합 주문서">
 <meta property="og:description" content="오륜미네랄 대리점 자격 취득 및 재주문 통합 주문서입니다.">
-<meta property="og:image" content="https://oryunagstarter.vercel.app/og-luxury.jpg?v=12">
+<meta property="og:image" content="https://oryunagstarter.vercel.app/og-luxury.jpg?v=13">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -203,6 +203,9 @@ input.mirror{background:#f1f4f1;color:var(--sub)}
 .sumcard .stat strong{display:block;font-size:17px;margin-top:2px;font-variant-numeric:tabular-nums;word-break:keep-all}
 .sumcard .stat em{display:block;font-style:normal;font-size:11.5px;color:var(--sub);margin-top:3px;line-height:1.4}
 @media(max-width:380px){.sumcard .stat strong{font-size:15.5px}.pgrid b{font-size:12px}}
+/* ═══════ v13: 1,000만 기준 결제 · 출고내역 연동 ═══════ */
+.ptot.pkg{margin-top:8px;padding:7px 10px;background:#f5f7f5;border-radius:10px}
+.shipmeta{margin:6px 0 0;font-size:12px;color:var(--sub);line-height:1.5;word-break:break-all}
 
 </style>
 </head>
@@ -214,7 +217,7 @@ input.mirror{background:#f1f4f1;color:var(--sub)}
   <div class="tabs" role="tablist" aria-label="주문서 종류">
     <button type="button" role="tab" id="tabFirst" aria-selected="true" aria-controls="panelFirst">자격 취득<small>(1,000만)</small></button>
     <button type="button" role="tab" id="tabReorder" aria-selected="false" aria-controls="panelReorder">대리점 재주문<small>(100만)</small></button>
-    <button type="button" role="tab" id="tabFind" aria-selected="false" aria-controls="panelFind">주문·배송 조회<small>상태·송장</small></button>
+    <button type="button" role="tab" id="tabFind" aria-selected="false" aria-controls="panelFind">주문·배송 조회<small>결제·송장</small></button>
   </div>
 </div></header>
 <main class="wrap">
@@ -2480,16 +2483,18 @@ var SCHIP={'준비중':'sready','배송중':'smoving','완료':'sdone'};
 function shortTx(t){return t?String(t).slice(0,10)+'…'+String(t).slice(-6):''}
 function rich(tag,cls,html){var e=el(tag,cls);e.innerHTML=html;return e}
 function trackingUrl(courier,inv){return 'https://search.naver.com/search.naver?query='+encodeURIComponent((courier||'택배')+' '+inv)}
-/* v12: 전체 누적 요약 카드 */
+/* v13: 전체 누적 요약 카드 — 총 결제기준(패키지 총액) · 결제합계 · 남은 금액(총결제기준 기준) · 대리점 확정 · 출고 연동 */
 function summaryCard(t){
   var s=el('section','card sumcard');
   s.appendChild(el('h2','','전체 누적 현황'));
   var g=el('div','stats');
   function stat(label,val,sub){var d=el('div','stat');d.appendChild(el('small','',label));d.appendChild(el('strong','',val));if(sub)d.appendChild(el('em','',sub));g.appendChild(d)}
-  stat('누적 주문',Number(t.totalOrders||0).toLocaleString()+'건','');
+  stat('누적 주문',Number(t.totalOrders||0).toLocaleString()+'건','대리점 확정 '+Number(t.totalAgentConfirmed||0).toLocaleString()+'건');
+  stat('총 결제기준',won(t.totalPackageKrw||0),'주문 패키지 총액 (자격취득 1,000만 · 재주문 100만 등)');
   stat('총 결제합계',won(t.totalPaidKrw||0),'현금 '+won(t.totalCashPaid||0)+' · 카드 '+won(t.totalCardPaid||0)+' · 테더 '+won(t.totalUsdtPaidKrw||0));
+  stat('남은 금액',won(t.totalRemainingPackageKrw||0),'총 결제기준 - 결제합계');
   stat('대리점 자격까지 남은 금액',won(t.totalRemainingKrw||0),'회사송금 잔액 '+won(t.totalRemainingCompanyKrw||0));
-  stat('출고','총 출고 '+Number(t.totalShippedQty||0).toLocaleString()+'병','남은 수량 '+Number(t.totalRemainingQty||0).toLocaleString()+'병');
+  stat('출고','총 출고 '+Number(t.totalShippedQty||0).toLocaleString()+'병','남은 수량 '+Number(t.totalRemainingQty||0).toLocaleString()+'병 · 출고내역 '+Number(t.totalShipmentCount||0).toLocaleString()+'건');
   s.appendChild(g);
   return s;
 }
@@ -2508,19 +2513,29 @@ function card(o){
   hd.appendChild(el('h3','',SAY[o.status]||o.status));
   s.appendChild(hd);
   var dl=el('dl');function row(k,v){if(v!==''&&v!=null){dl.appendChild(el('dt','',k));dl.appendChild(el('dd','',v))}}
+  // v13: 대리점 확정 상태(대리점 코드 포함)
+  if(o.type==='자격취득'){ row('대리점 확정', o.agentConfirmed ? ('확정 완료'+(o.agentCode?' · '+o.agentCode:' · 코드 확인 중')) : '확정 전'); }
+  else if(o.agentCode){ row('대리점 확정', '대리점 '+o.agentCode); }
   row('주문 수량',(o.totalQty!=null?o.totalQty:o.qty).toLocaleString()+'병');
   row('받는 분',o.receiver);row('주소',o.address);row('배송완료',o.delivered?'배송완료':'');
   s.appendChild(dl);
   // 결제 요약 + 결제 이력
   if(o.payments){
     var pb=el('div','paysum');
-    pb.appendChild(el('h4','','결제 내역'));
+    pb.appendChild(el('h4','','결제 내역 (현금 · 카드 · 테더)'));
     var pg=el('div','pgrid');
     [['현금',o.cashPaid],['카드',o.cardPaid],['테더',o.usdtPaidKrw]].forEach(function(p){var sp=el('span');sp.appendChild(document.createTextNode(p[0]));sp.appendChild(el('b','',won(p[1]||0)));pg.appendChild(sp)});
     pb.appendChild(pg);
-    var pt=el('div','ptot');
+    // v13: 총 결제기준(1,000만 패키지 총액) 기준 — 현금·카드·테더 합계와 남은 금액
+    if(o.packageKrw!=null){
+      var pk=el('div','ptot pkg');
+      pk.appendChild(rich('span','','총 결제기준 <b>'+won(o.packageKrw)+'</b>'));
+      pk.appendChild(rich('span','','남은 금액 <b>'+won(o.remainingPackageKrw||0)+'</b>'));
+      pb.appendChild(pk);
+    }
+    var pt=el('div','ptot base');
     pt.appendChild(rich('span','','결제합계 <b>'+won(o.paidTotal||0)+'</b>'));
-    pt.appendChild(rich('span','','남은 금액 <b>'+won(o.remainingCompanyKrw||0)+'</b>'));
+    pt.appendChild(rich('span','','회사송금 남은 금액 <b>'+won(o.remainingCompanyKrw||0)+'</b>'));
     pb.appendChild(pt);
     if(o.type==='자격취득'&&o.stakeKrw){
       var stakeDone=(o.stakeStatus==='완료');
@@ -2549,6 +2564,14 @@ function card(o){
     var stt=el('div','shtop');
     stt.appendChild(rich('span','','총 '+tot.toLocaleString()+'병 중 <b>'+sh.toLocaleString()+'병</b> 출고 · 남은 수량 <b>'+rem.toLocaleString()+'병</b>'));
     sb.appendChild(stt);
+    // v13: 출고내역 연동 요약 — 건수 · 택배사 · 송장번호
+    if(o.shipmentCount!=null){
+      var sm=el('p','shipmeta');
+      sm.textContent='출고내역 연동 '+Number(o.shipmentCount).toLocaleString()+'건'
+        +(o.shipmentCouriers&&o.shipmentCouriers.length?' · 택배사 '+o.shipmentCouriers.join(', '):'')
+        +(o.shipmentInvoices&&o.shipmentInvoices.length?' · 송장 '+o.shipmentInvoices.join(', '):'');
+      sb.appendChild(sm);
+    }
     var bar=el('div','pbar'),fill=el('i');fill.style.width=(tot?Math.min(100,Math.round(sh/tot*100)):0)+'%';bar.appendChild(fill);sb.appendChild(bar);
     if(o.shipments.length){
       var ul2=el('ul','slist');

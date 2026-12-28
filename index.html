@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<!-- 오륜미네랄 대리점 통합 주문서 v9 (2026-12-28) · 1탭 대리점 신청자·대리점 규약 동의 · USDT 소수점 이하 올림(정수) -->
+<!-- 오륜미네랄 대리점 통합 주문서 v10 (2026-12-28) · 2탭 표기 통일(대리점 이름·연락처·대리점과 동일) · USDT 소수점 이하 올림(정수) -->
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
 <title>오륜미네랄 대리점 통합 주문서</title>
@@ -11,7 +11,7 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="오륜미네랄 대리점 통합 주문서">
 <meta property="og:description" content="오륜미네랄 대리점 자격 취득 및 재주문 통합 주문서입니다.">
-<meta property="og:image" content="https://oryunagstarter.vercel.app/og-luxury.jpg?v=9">
+<meta property="og:image" content="https://oryunagstarter.vercel.app/og-luxury.jpg?v=10">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -278,9 +278,9 @@ input.mirror{background:#f1f4f1;color:var(--sub)}
     <form id="reForm" novalidate autocomplete="on">
     <section class="card"><h2><span class="n">0</span>대리점 3종 인증</h2>
       <p class="help" style="margin-top:0">대리점 자격 취득 때 등록한 이름·전화번호·700만원 DM 스테이킹 주소와 같아야 합니다.</p>
-      <label class="f" for="bName">주문자 이름</label>
+      <label class="f" for="bName">대리점 이름</label>
       <input type="text" id="bName" autocomplete="name" maxlength="40" placeholder="대리점 등록 이름">
-      <label class="f" for="bPhone">주문자 연락처</label>
+      <label class="f" for="bPhone">대리점 연락처</label>
       <input type="tel" id="bPhone" autocomplete="tel" inputmode="tel" placeholder="010-0000-0000" maxlength="16">
       <label class="f" for="bStake">700만원 DM 스테이킹 주소 (인증코드)</label>
       <textarea id="bStake" class="mono" rows="2" placeholder="0x…" autocomplete="off" spellcheck="false"></textarea>
@@ -327,9 +327,9 @@ input.mirror{background:#f1f4f1;color:var(--sub)}
     </section>
 
     <section class="card"><h2><span class="n">3</span>배송받을 곳</h2>
-      <label class="f" for="bBuyerName">주문자 이름</label><input type="text" id="bBuyerName" class="mirror" readonly aria-readonly="true" tabindex="-1" placeholder="위 0단계에서 입력">
-      <label class="f" for="bBuyerPhone">주문자 연락처</label><input type="tel" id="bBuyerPhone" class="mirror" readonly aria-readonly="true" tabindex="-1" placeholder="위 0단계에서 입력">
-      <label class="check"><input type="checkbox" id="bSame" checked><span>주문자와 동일</span></label>
+      <label class="f" for="bBuyerName">대리점 이름</label><input type="text" id="bBuyerName" class="mirror" readonly aria-readonly="true" tabindex="-1" placeholder="위 0단계에서 입력">
+      <label class="f" for="bBuyerPhone">대리점 연락처</label><input type="tel" id="bBuyerPhone" class="mirror" readonly aria-readonly="true" tabindex="-1" placeholder="위 0단계에서 입력">
+      <label class="check"><input type="checkbox" id="bSame" checked><span>대리점과 동일</span></label>
       <label class="f" for="bReceiver">받는 분 이름</label><input type="text" id="bReceiver" autocomplete="name" maxlength="40" placeholder="배송받으실 분 이름">
       <label class="f" for="bRphone">받는 분 연락처</label><input type="tel" id="bRphone" autocomplete="tel" inputmode="tel" placeholder="010-0000-0000" maxlength="16">
       <label class="f" for="bAddr1">주소</label>
@@ -2178,15 +2178,15 @@ function Panel(prefix,mode){
   field(E('Qty'),function(){return 1});field(E('Krw'),function(){return cfg.unitPrice});
   function quicks(){E('Quick').textContent='';(isFirst?[1,2,3]:[1,2,5,10]).forEach(function(k){var b=el('button','',(k*unit()).toLocaleString()+'병');b.type='button';b.dataset.q=k*unit();b.onclick=function(){setQty(+b.dataset.q)};E('Quick').appendChild(b)})}
 
-  /* 1탭 대리점 신청자(2탭 주문자) · 받는 분 4칸: '…와 동일'을 체크하면 신청자/주문자 이름·연락처를 받는 분 칸에 그대로 복사합니다 */
+  /* 1탭 대리점 신청자(2탭 대리점) · 받는 분 4칸: '…와 동일'을 체크하면 신청자/대리점 이름·연락처를 받는 분 칸에 그대로 복사합니다 */
   E('Phone').oninput=function(){this.value=tel(this.value)};
   E('Rphone').oninput=function(){this.value=tel(this.value)};
-  function copyBuyer(){   /* 체크 상태일 때만 신청자/주문자 → 받는 분 자동 복사 */
+  function copyBuyer(){   /* 체크 상태일 때만 신청자/대리점 → 받는 분 자동 복사 */
     if(!E('Same').checked)return;
     if(E('Receiver').value!==E('Name').value)E('Receiver').value=E('Name').value;
     if(E('Rphone').value!==E('Phone').value)E('Rphone').value=E('Phone').value;
   }
-  function mirrorBuyer(){ /* 2탭 3단계: 0단계(대리점 3종 인증)에 적은 주문자 이름·연락처를 그대로 비춥니다 */
+  function mirrorBuyer(){ /* 2탭 3단계: 0단계(대리점 3종 인증)에 적은 대리점 이름·연락처를 그대로 비춥니다 */
     if(isFirst)return;
     E('BuyerName').value=E('Name').value;
     E('BuyerPhone').value=E('Phone').value;
@@ -2246,7 +2246,7 @@ function Panel(prefix,mode){
     var bad=[];function need(s,ok,msg){fail(prefix+s,ok?'':msg);if(!ok)bad.push(prefix+s)}
     var name=E('Name').value.trim(),phone=E('Phone').value,tx=txOf(E('Txid').value),w=wal(E('Stake').value);
     var addr1=E('Addr1').value.trim(),addr=(addr1+' '+E('Addr2').value.trim()).trim();
-    /* 1탭 대리점 신청자(2탭 주문자) name/phone과 받는 분(receiver/rphone)은 따로 보냅니다. 받는 분을 비워 두면 신청자/주문자와 동일로 봅니다 */
+    /* 1탭 대리점 신청자(2탭 대리점) name/phone과 받는 분(receiver/rphone)은 따로 보냅니다. 받는 분을 비워 두면 신청자/대리점과 동일로 봅니다 */
     var same=E('Same').checked,recvIn=E('Receiver').value.trim(),rphIn=E('Rphone').value;
     var receiver=same?name:(recvIn||name),rphone=same?phone:(rphIn||phone);
     function needRecv(){

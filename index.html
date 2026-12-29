@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<!-- 오륜미네랄 대리점 통합 주문서 v15 (2026-12-29) · 자격취득 주문서에 이번 배송 희망 수량(분할 배송) 입력칸 · 완료 축하 배너 · 재주문 잔여 수량 안내 -->
+<!-- 오륜미네랄 대리점 통합 주문서 v16 (2026-12-29) · 1탭 위 희망 배송 수량(병) 입력칸 · 아래 총 주문 수량(-/+·빠른 선택) → 주문 금액 순서 -->
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
 <title>오륜미네랄 대리점 통합 주문서</title>
@@ -11,7 +11,7 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="오륜미네랄 대리점 통합 주문서">
 <meta property="og:description" content="오륜미네랄 대리점 자격 취득 및 재주문 통합 주문서입니다.">
-<meta property="og:image" content="https://oryunagstarter.vercel.app/og-luxury.jpg?v=15">
+<meta property="og:image" content="https://oryunagstarter.vercel.app/og-luxury.jpg?v=16">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -268,14 +268,15 @@ input.mirror{background:#f1f4f1;color:var(--sub)}
   <div id="panelFirst" role="tabpanel" aria-labelledby="tabFirst">
     <form id="firstForm" novalidate autocomplete="on">
     <section class="card"><h2><span class="n">1</span>금액 확정하고 송금하기</h2>
-      <label class="f" for="aQty">주문 수량 (총 주문 수량)</label>
-      <div class="qty"><button type="button" id="aMinus" aria-label="수량 줄이기">−</button><span class="unit"><input type="text" inputmode="numeric" id="aQty" autocomplete="off"><i>병</i></span><button type="button" id="aPlus" aria-label="수량 늘리기">+</button></div>
-      <div class="quick" id="aQuick"></div>
-      <label class="f" for="aShipQty">이번 배송 희망 수량(병)</label>
+      <!-- v16: 위 = 희망 배송 수량(분할 배송 입력) · 아래 = 총 주문 수량(-/+ · 빠른 선택) → 주문 금액 -->
+      <label class="f" for="aShipQty">희망 배송 수량(병)</label>
       <p class="help" id="aShipGuide"><strong>분할 배송을 원하시면 현재 원하는 수량만 입력해 주세요.</strong></p>
       <span class="unit"><input type="text" inputmode="numeric" id="aShipQty" autocomplete="off" placeholder="전량" aria-describedby="aShipGuide aShipHelp"><i>병</i></span>
       <p class="help" id="aShipHelp"></p>
       <p class="err" id="aShipQtyErr" role="alert"></p>
+      <label class="f" for="aQty">총 주문 수량</label>
+      <div class="qty"><button type="button" id="aMinus" aria-label="수량 줄이기">−</button><span class="unit"><input type="text" inputmode="numeric" id="aQty" autocomplete="off"><i>병</i></span><button type="button" id="aPlus" aria-label="수량 늘리기">+</button></div>
+      <div class="quick" id="aQuick"></div>
       <label class="f" for="aKrw">주문 금액</label>
       <span class="unit"><input type="text" inputmode="numeric" id="aKrw" autocomplete="off"><i>원</i></span>
       <p class="help" id="aUnitHelp" role="status"></p><br>
@@ -2251,15 +2252,15 @@ function Panel(prefix,mode){
   E('CpAddr').onclick=function(){copy(cfg.wallet,'입금 주소를')};
   E('CpAmt').onclick=function(){var k30=Math.round(qty*cfg.unitPrice*0.3);copy(String(usdt(k30,quote.rate)),'회사 송금 금액을')};
 
-  /* v15 — 1탭 '이번 배송 희망 수량(병)' : 비우면 전량(qty), 1 ~ 주문수량 정수만 */
+  /* v16 — 1탭 위쪽 '희망 배송 수량(병)' : 비우면 전량(qty), 1 ~ 총 주문 수량 정수만 (v15 shipQty 상태·검증 그대로) */
   function shipUI(){
     var i=E('ShipQty');if(!i)return;
     i.placeholder='전량 '+qty.toLocaleString()+'병';
-    E('ShipHelp').textContent='비워 두면 주문 수량 전량('+qty.toLocaleString()+'병)을 배송합니다.';
+    E('ShipHelp').textContent='비워 두면 총 주문 수량 전량('+qty.toLocaleString()+'병)을 배송합니다.';
     var raw=String(i.value||'').replace(/[^0-9]/g,'');
     if(raw!==String(i.value||''))i.value=raw;
     var bad=raw!==''&&!(Number(raw)>=1&&Number(raw)<=qty);
-    fail(prefix+'ShipQty',bad?'이번 배송 희망 수량은 1병 이상, 주문 수량('+qty.toLocaleString()+'병) 이하로 입력해 주세요.':'');
+    fail(prefix+'ShipQty',bad?'희망 배송 수량은 1병 이상, 총 주문 수량('+qty.toLocaleString()+'병) 이하로 입력해 주세요.':'');
   }
   if(isFirst&&E('ShipQty')){
     E('ShipQty').oninput=function(){this.value=String(this.value||'').replace(/[^0-9]/g,'').slice(0,6);setTimeout(shipUI,0)};
@@ -2390,7 +2391,7 @@ function Panel(prefix,mode){
       need('Privacy',E('Privacy').checked,'동의해야 주문을 접수할 수 있습니다.');
       var shipIn=E('ShipQty'),shipRaw=shipIn?String(shipIn.value||'').replace(/[^0-9]/g,''):'';
       var shipQty=shipRaw===''?qty:Number(shipRaw);
-      need('ShipQty',shipRaw===''||(shipQty>=1&&shipQty<=qty),'이번 배송 희망 수량은 1병 이상, 주문 수량('+qty.toLocaleString()+'병) 이하로 입력해 주세요.');
+      need('ShipQty',shipRaw===''||(shipQty>=1&&shipQty<=qty),'희망 배송 수량은 1병 이상, 총 주문 수량('+qty.toLocaleString()+'병) 이하로 입력해 주세요.');
       if(bad.length){$(bad[0]).focus();$(bad[0]).scrollIntoView({block:'center'});return}
       send({type:'first',quote:quote,qty:qty,shipQty:shipQty,stakingWallet:w,txid:tx,name:name,phone:phone,receiver:receiver,rphone:rphone,zip:E('Zip').value,
         address:addr,memo:E('Memo').value,pact:true,privacy:true,agreedAt:new Date().toISOString()});

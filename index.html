@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<!-- 오륜미네랄 대리점 통합 주문서 v18 (2026-12-29) · 3탭 조회 카드 [남은 N병 재주문하기] → 2탭 프리필 + 남은 수량 1~N병 자유 정수(±10병 · 수정 가능) -->
+<!-- 오륜미네랄 대리점 통합 주문서 v19 (2026-12-29) · 3탭 [남은 N병 재주문하기] → 잔여 수량 전용 초심플 신청 화면(받는 분·연락처·배송지·수량 4칸 · quote→order 자동 · 추가 송금 없음) · 조회 안내 문구 -->
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
 <title>오륜미네랄 대리점 통합 주문서</title>
@@ -11,7 +11,7 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="오륜미네랄 대리점 통합 주문서">
 <meta property="og:description" content="오륜미네랄 대리점 자격 취득 및 재주문 통합 주문서입니다.">
-<meta property="og:image" content="https://oryunagstarter.vercel.app/og-luxury.jpg?v=18">
+<meta property="og:image" content="https://oryunagstarter.vercel.app/og-luxury.jpg?v=19">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -236,6 +236,21 @@ input.mirror{background:#f1f4f1;color:var(--sub)}
 .splitnote .ssub{margin-top:5px;font-size:13.5px;font-weight:600;color:#5a4260}
 .splitnote .sclose{display:inline-block;margin-top:8px;padding:5px 11px;border:1px solid #b9a2d6;border-radius:8px;background:#fff;color:#6b2f6e;font-size:13px;font-weight:700;cursor:pointer;min-height:0}
 .splitnote+.f{margin-top:0}
+/* ═══════ v19: 3탭 잔여 수량 분할배송 초심플 신청 화면 ═══════ */
+body.v19simple header .wrap>p{display:none}
+#simple .sbadge{margin:0 0 14px;padding:12px 14px;border-radius:12px;background:linear-gradient(135deg,#4a2170,#6b2f6e 55%,#8e6cc0);color:#fff;font-size:14.5px;font-weight:700;line-height:1.45;letter-spacing:-.01em;text-align:center;box-shadow:0 4px 12px rgba(65,26,68,.18)}
+#simple h2{margin:0 0 4px;font-size:22px}
+#simple .slead{margin:0 0 4px;color:var(--sub);font-size:15px}
+#simple .qty{margin-bottom:8px}
+#simple .qty .unit input{font-size:24px}
+#simple .btn.scsend{margin-top:4px;background:linear-gradient(135deg,#4a2170,#6b2f6e 55%,#8e6cc0);box-shadow:0 6px 16px rgba(65,26,68,.22)}
+#simple .btn.sccancel{margin-top:10px}
+#simple .btn.scsend:disabled{background:#77817a;box-shadow:none}
+#simpleDone .sdlist{margin:14px 0 0;text-align:left;border-top:1px solid var(--line)}
+#simpleDone .sdlist>div{display:flex;gap:12px;align-items:baseline;padding:11px 2px;border-bottom:1px solid #eef1ee}
+#simpleDone .sdlist dt{flex:none;width:72px;color:var(--sub);font-size:14.5px;font-weight:700}
+#simpleDone .sdlist dd{margin:0;flex:1;min-width:0;font-size:16.5px;font-weight:800;color:var(--ink);word-break:break-all}
+#simpleDone .sdpay{display:inline-block;margin:16px 0 18px;padding:8px 18px;border-radius:999px;background:#f2e7f3;color:#6b2f6e;border:1.5px solid #d3bce8;font-weight:800;font-size:15.5px}
 
 </style>
 </head>
@@ -472,14 +487,60 @@ input.mirror{background:#f1f4f1;color:var(--sub)}
 
   <!-- ═══════════ 3탭 · 주문·배송 조회 ═══════════ -->
   <div id="panelFind" role="tabpanel" aria-labelledby="tabFind" hidden>
+    <div id="findLookup">
     <section class="card"><h2>주문·배송 조회</h2>
       <form id="findForm" novalidate>
         <div class="seg"><button type="button" id="mName" aria-pressed="true">이름·연락처</button><button type="button" id="mTx" aria-pressed="false">TxID</button></div>
-        <div id="fA"><label class="f" for="fName">대리점 이름</label><input type="text" id="fName" autocomplete="name"><label class="f" for="fPhone">대리점 연락처</label><input type="tel" id="fPhone" autocomplete="tel" placeholder="010-0000-0000"><p class="help">자격 취득과 대리점 재주문을 모두 찾아 드립니다. 받는 분이 아니라 대리점 이름과 연락처입니다.</p></div>
+        <div id="fA"><label class="f" for="fName">이름</label><input type="text" id="fName" autocomplete="name" placeholder="신청자 또는 받는 분 이름"><label class="f" for="fPhone">연락처</label><input type="tel" id="fPhone" autocomplete="tel" placeholder="010-0000-0000"><p class="help">자격 취득과 대리점 재주문을 모두 찾아 드립니다. 신청자 또는 받는 분 이름·연락처로 조회할 수 있습니다.</p></div>
         <div id="fB" hidden><label class="f" for="fTx">TxID (거래번호)</label><textarea id="fTx" class="mono" rows="3" placeholder="0x…" spellcheck="false"></textarea></div>
         <br><button class="btn" id="findBtn">조회하기</button><p class="err" id="findErr" role="alert"></p>
       </form></section>
     <div id="result" aria-live="polite"></div>
+    </div>
+
+    <!-- ═══════════ v19 · 잔여 수량 분할배송 전용 초심플 신청 화면 (받는 분·연락처·배송지·수량 4가지만 · 추가 송금 없음) ═══════════ -->
+    <div id="simple" hidden>
+      <form id="simpleForm" novalidate autocomplete="on">
+      <section class="card">
+        <div class="sbadge" id="sBadge" role="status"></div>
+        <h2>잔여 수량 배송 신청</h2>
+        <p class="slead">배송받으실 분·주소·수량만 확인해 주세요.</p>
+        <label class="f" for="sReceiver">① 받는 분 이름</label>
+        <input type="text" id="sReceiver" autocomplete="name" maxlength="40" placeholder="배송받으실 분 이름">
+        <p class="err" id="sReceiverErr" role="alert" hidden></p>
+        <label class="f" for="sRphone">② 받는 분 연락처</label>
+        <input type="tel" id="sRphone" autocomplete="tel" inputmode="tel" placeholder="010-0000-0000" maxlength="16">
+        <p class="err" id="sRphoneErr" role="alert" hidden></p>
+        <label class="f" for="sAddr1">③ 배송지</label>
+        <div class="row"><input type="text" id="sZip" inputmode="numeric" placeholder="우편번호" aria-label="우편번호" maxlength="10"><button type="button" class="btn line" id="sZipBtn">주소 검색</button></div>
+        <div style="height:9px"></div><input type="text" id="sAddr1" placeholder="도로명 주소" maxlength="140">
+        <p class="err" id="sAddr1Err" role="alert" hidden></p>
+        <div style="height:9px"></div><input type="text" id="sAddr2" placeholder="동·호수 등 상세 주소" aria-label="상세 주소" maxlength="55">
+        <label class="f" for="sQty">④ 배송받을 수량(병)</label>
+        <div class="qty"><button type="button" id="sMinus" aria-label="배송 수량 10병 줄이기">−</button><span class="unit"><input type="text" inputmode="numeric" id="sQty" autocomplete="off" aria-describedby="sQtyHelp"><i>병</i></span><button type="button" id="sPlus" aria-label="배송 수량 10병 늘리기">+</button></div>
+        <p class="help" id="sQtyHelp"></p>
+        <p class="err" id="sQtyErr" role="alert" hidden></p>
+        <p class="err" id="sSendErr" role="alert" hidden></p>
+      </section>
+      <button type="submit" class="btn scsend" id="sSubmit">배송 신청하기</button>
+      <button type="button" class="btn line sccancel" id="sCancel">취소(조회로 돌아가기)</button>
+      </form>
+    </div>
+
+    <div id="simpleDone" hidden>
+      <section class="card done">
+        <img class="cheer" src="mascot.webp" alt="" width="480" height="482">
+        <h2>잔여 수량 배송 신청이 완료되었습니다!</h2>
+        <dl class="sdlist">
+          <div><dt>주문번호</dt><dd id="sDoneNo"></dd></div>
+          <div><dt>수량</dt><dd id="sDoneQty"></dd></div>
+          <div><dt>받는 분</dt><dd id="sDoneRecv"></dd></div>
+          <div><dt>배송지</dt><dd id="sDoneAddr"></dd></div>
+        </dl>
+        <p class="sdpay">추가 송금 없음</p>
+        <button type="button" class="btn" id="sGoFind">주문 상태 보기</button>
+      </section>
+    </div>
   </div>
 </main>
 <footer class="wrap">
@@ -2178,6 +2239,7 @@ function tab(t){
   show('done',false);show('firstForm',true);show('reForm',true);
   show('panelFirst',t==='first');show('panelReorder',t==='reorder');show('panelFind',t==='find');
   show('rateCard',t!=='find');
+  findView('lookup'); /* v19: 탭을 다시 누르면 조회 화면부터 보여 줍니다(초심플 신청 화면 닫힘) */
   $('tabFirst').setAttribute('aria-selected',String(t==='first'));
   $('tabReorder').setAttribute('aria-selected',String(t==='reorder'));
   $('tabFind').setAttribute('aria-selected',String(t==='find'));
@@ -2613,12 +2675,12 @@ $('findForm').onsubmit=function(e){e.preventDefault();find()};
 function find(){
   var d,box=$('result'),b=$('findBtn');box.textContent='';$('findErr').textContent='';
   if(byTx){d={txid:txOf($('fTx').value)};if(!d.txid){$('findErr').textContent='0x로 시작하는 66자리 거래번호를 넣어 주세요.';return}}
-  else{d={name:$('fName').value.trim(),phone:$('fPhone').value};if(!d.name||d.phone.replace(/\D/g,'').length<9){$('findErr').textContent='대리점 이름과 연락처를 모두 적어 주세요.';return}}
+  else{d={name:$('fName').value.trim(),phone:$('fPhone').value};if(!d.name||d.phone.replace(/\D/g,'').length<9){$('findErr').textContent='이름과 연락처를 모두 적어 주세요.';return}}
   if(!ON){$('findErr').textContent='미리보기 상태라 조회할 수 없습니다. 구글시트를 연결하면 사용할 수 있습니다.';return}
   lastLookup={byTx:byTx,name:$('fName').value.trim(),phone:$('fPhone').value,txid:$('fTx').value.trim()};
   b.disabled=true;b.textContent='찾는 중…';
   call('lookup',d).then(function(j){
-    if(!j.total){box.appendChild(el('section','card','일치하는 주문이 없습니다. 주문할 때 적은 이름·연락처와 같은지 확인하거나 TxID로 찾아 보세요.'));return}
+    if(!j.total){box.appendChild(el('section','card','일치하는 주문이 없습니다. 신청자 또는 받는 분 이름·연락처와 같은지 확인하거나 TxID로 찾아 보세요.'));return}
     if(j.totals)box.appendChild(summaryCard(j.totals));
     j.orders.forEach(function(o){box.appendChild(card(o))});
     if(j.total>j.orders.length)box.appendChild(el('p','help','최근 '+j.orders.length+'건만 보여 드립니다. (전체 '+j.total+'건)'));
@@ -2711,10 +2773,135 @@ function card(o){
   }
   return s;
 }
-/* v18 — 조회 결과 카드의 [남은 N병 재주문하기]: 2탭으로 이동 + 조회 결과/입력값으로 프리필(전부 수정 가능) + 남은 수량 분할배송 모드 */
+/* ═══════════ v19 — 조회 결과 카드의 [남은 N병 재주문하기]: 3탭 안 전용 '초심플 잔여 수량 배송 신청' 화면 ═══════════
+ * 받는 분 이름 · 연락처 · 배송지 · 배송받을 수량 4가지만. 지갑주소·TxID·금액·USDT·시세·QR·규약은 화면에 없습니다.
+ * 신청 버튼 1번 → 내부에서 quote(시세 서명) → order(agency_3070 · 같은 TxID 분할배송) 자동 연속 호출 · 추가 송금 없음. */
 var lastLookup=null;
+function sval(v){v=(v==null?'':String(v)).trim();return v.indexOf('*')>=0?'':v}
+var simple={open:false,busy:false,rem:0,qty:0,orderNo:'',stake:'',tx:'',agentName:'',agentPhone:'',backY:0};
+function findView(v){ /* 'lookup' 조회 | 'simple' 초심플 신청 | 'done' 접수 완료 */
+  show('findLookup',v==='lookup');show('simple',v==='simple');show('simpleDone',v==='done');
+  document.body.classList.toggle('v19simple',v==='simple'||v==='done'); /* 초심플 신청·완료 화면에서는 맨 위 USDT·스테이킹 안내 문단도 숨깁니다 */
+  if(v!=='simple')simple.open=false;
+}
+function sMsg(){return '남은 배송 가능 수량은 '+simple.rem.toLocaleString()+'병입니다. 1 ~ '+simple.rem.toLocaleString()+'병 사이로 입력해 주세요.'}
+function sDraw(){
+  var i=$('sQty');if(!i||!simple.rem)return;
+  if(simple.open&&document.activeElement!==i)i.value=String(simple.qty);
+  $('sMinus').disabled=simple.qty<=1;
+  $('sPlus').disabled=simple.qty>=simple.rem;
+  $('sSubmit').textContent=simple.busy?'신청하는 중입니다…':(simple.qty.toLocaleString()+'병 배송 신청하기');
+  $('sQtyHelp').textContent='1 ~ '+simple.rem.toLocaleString()+'병 사이에서 받으실 수량을 적어 주세요. −/+ 버튼은 10병씩 조절합니다.';
+}
+function sTyping(){ /* 적는 동안: 1 ~ N병 안의 정수면 바로 반영, 넘으면 오류 안내 */
+  var i=$('sQty'),raw=String(i.value||'').replace(/[^0-9]/g,'').slice(0,6);
+  i.value=raw;
+  if(raw===''){fail('sQty','');return}
+  var n=Number(raw),ok=n>=1&&n<=simple.rem;
+  fail('sQty',ok?'':sMsg());
+  if(ok){simple.qty=n;sDraw();}
+}
+function sFinal(){ /* Enter·포커스 아웃: 직접 적은 정수를 그대로 유지(범위 밖이면 1~N으로 맞춤) */
+  var i=$('sQty'),raw=String(i.value||'').replace(/[^0-9]/g,'');
+  var n=raw===''?simple.rem:Number(raw);
+  if(!(n>=1))n=1;if(n>simple.rem)n=simple.rem;
+  simple.qty=n;i.value=String(n);fail('sQty','');sDraw();
+}
+function sStep(d){ /* ±10병: 10 단위 경계로 이동 (50 − → 40, 35 + → 40, 35 − → 30, 10 − → 1) */
+  var n=simple.qty;
+  if(d>0)n=(n%10===0)?n+10:Math.ceil(n/10)*10;
+  else n=(n%10===0)?n-10:Math.floor(n/10)*10;
+  if(!(n>=1))n=1;if(n>simple.rem)n=simple.rem;
+  simple.qty=n;$('sQty').value=String(n);fail('sQty','');sDraw();
+}
+function sOpen(o){ /* 조회 응답의 원본 필드(fullReceiver·rphone·zip·addr·addrDetail)로 4칸 자동 채움 · 전부 수정 가능 */
+  var rem=Number(o&&o.remainingQty||0);if(!(rem>0))return;
+  var q=lastLookup||{byTx:false,name:'',phone:'',txid:''},byTx=!!q.byTx;
+  var rc=sval(o.fullReceiver)||sval(o.receiver),rp=sval(o.rphone);
+  var nm=rc||(byTx?'':String(q.name||'').trim());
+  var ph=rp?tel(rp):(byTx?'':tel(String(q.phone||'')));
+  var zip=sval(o.zip),a1=sval(o.addr)||sval(o.addr1),a2=sval(o.addrDetail)||sval(o.addr2);
+  var full=sval(o.address),m=/^\((\d{5})\)\s*/.exec(full);
+  if(full){if(m){zip=zip||m[1];full=full.slice(m[0].length).trim()}a1=a1||full}
+  if(!zip){var mz=/^\((\d{5})\)/.exec(String(o.address||''));if(mz)zip=mz[1]}
+  simple={open:true,busy:false,rem:rem,qty:rem,orderNo:o.orderNo||'',stake:sval(o.stake),tx:sval(o.tx)||(byTx?txOf(q.txid):''),agentName:nm,agentPhone:ph,backY:window.scrollY||0};
+  ['sReceiver','sRphone','sAddr1','sQty'].forEach(function(id){fail(id,'')});
+  $('sSendErr').textContent='';show('sSendErr',false);
+  $('sReceiver').value=nm;$('sRphone').value=ph?tel(ph):'';
+  $('sZip').value=zip;$('sAddr1').value=a1;$('sAddr2').value=a2;
+  $('sQty').value=String(rem);
+  $('sBadge').textContent='원 주문 '+simple.orderNo+' · 남은 배송 가능 수량 '+rem.toLocaleString()+'병 (추가 송금 없음)';
+  sDraw();
+  findView('simple');
+  window.scrollTo(0,0);
+}
+function sClose(){ /* 취소(조회로 돌아가기): 보던 조회 결과 그대로 되돌아감 */
+  var y=simple.backY||0;
+  simple.open=false;simple.busy=false;
+  findView('lookup');
+  window.scrollTo(0,y);
+}
+function sDone(j,pay){ /* 접수 완료 화면 — 주문번호·수량·받는 분·배송지·추가 송금 없음 */
+  var q=(j&&j.shipQty!=null)?Number(j.shipQty):pay.qty,rp=tel(pay.rphone);
+  $('sDoneNo').textContent=j.orderNo||'';
+  $('sDoneQty').textContent=q.toLocaleString()+'병';
+  $('sDoneRecv').textContent=pay.receiver+(rp?' · '+rp:'');
+  $('sDoneAddr').textContent=(pay.zip?'('+pay.zip+') ':'')+pay.addr;
+  findView('done');
+  window.scrollTo(0,0);
+  if(lastLookup)find(); /* 뒤에서 조회 결과를 새 남은 수량으로 갱신 */}
+function sSend(ev){ /* 버튼 1번: 검증 → 내부 quote(시세 서명) → order(agency_3070 같은 TxID 분할배송) */
+  if(ev)ev.preventDefault();
+  if(simple.busy)return;
+  if(!ON||!ready){$('sSendErr').textContent=ON?'주문 서버에 연결하지 못했습니다. 화면을 새로고침해 주세요.':'미리보기 상태라 신청할 수 없습니다. 구글시트를 연결하면 사용할 수 있습니다.';show('sSendErr',true);return}
+  var bad=[];function need(id,ok,msg){fail(id,ok?'':msg);if(!ok)bad.push(id)}
+  var recv=$('sReceiver').value.trim(),rph=$('sRphone').value.trim();
+  need('sReceiver',recv.length>1,'받는 분 이름을 적어 주세요.');
+  need('sRphone',rph.replace(/\D/g,'').length>=9,'받는 분 연락처를 적어 주세요.');
+  var zip=$('sZip').value.trim(),a1=$('sAddr1').value.trim(),a2=$('sAddr2').value.trim();
+  need('sAddr1',a1.length>4,'배송받을 주소를 적어 주세요.');
+  var raw=String($('sQty').value||'').replace(/[^0-9]/g,'');
+  var n=raw===''?simple.rem:Number(raw);
+  need('sQty',n>=1&&n<=simple.rem,sMsg());
+  $('sSendErr').textContent='';show('sSendErr',false);
+  if(bad.length){var f=$(bad[0]);f.focus();f.scrollIntoView({block:'center'});return}
+  if(!simple.stake||!simple.tx||!simple.agentName||!simple.agentPhone){$('sSendErr').textContent='이 주문은 자동 신청에 필요한 정보가 없습니다. 대리점 재주문 탭에서 신청해 주세요.';show('sSendErr',true);return}
+  simple.qty=n;$('sQty').value=String(n);
+  simple.busy=true;sDraw();var b=$('sSubmit');b.disabled=true;
+  var addr=(a1+' '+a2).trim();
+  callRetry('quote',{},2).then(function(j){
+    var payload={type:'agency_3070',quote:j.quote,name:simple.agentName,phone:simple.agentPhone,stake:simple.stake,txid:simple.tx,
+      qty:n,shipQty:n,receiver:recv,rphone:rph,zip:zip,addr:addr,pact:true,privacy:true,agreedAt:new Date().toISOString()};
+    return callRetry('order',payload,2).then(function(r){return {r:r,payload:payload}});
+  }).then(function(x){
+    simple.busy=false;b.disabled=false;sDone(x.r,x.payload);
+  }).catch(function(e){
+    $('sSendErr').textContent=e.message+(e.retry?' 아직 접수되지 않았을 수 있습니다. 다시 눌러도 중복으로 접수되지 않으니 이 화면에서 한 번 더 눌러 주세요.':'');
+    show('sSendErr',true);
+  }).finally(function(){simple.busy=false;b.disabled=false;sDraw();});
+}
+$('sCancel').onclick=sClose;
+$('sGoFind').onclick=function(){findView('lookup');window.scrollTo(0,0)};
+$('sMinus').onclick=function(){sStep(-10)};
+$('sPlus').onclick=function(){sStep(10)};
+$('sRphone').oninput=function(){this.value=tel(this.value)};
+$('sQty').oninput=function(){this.value=String(this.value||'').replace(/[^0-9]/g,'').slice(0,6);setTimeout(sTyping,0)};
+$('sQty').addEventListener('change',sFinal);
+$('sQty').addEventListener('blur',sFinal);
+/* 입력칸에서 Enter를 눌러도 신청되지 않게: 수량칸만 확정하고 나머지는 그대로 둡니다 */
+$('simpleForm').addEventListener('keydown',function(e){if(e.key!=='Enter')return;var t=e.target;if(t&&t.tagName==='INPUT'){e.preventDefault();if(t.id==='sQty')t.blur()}});
+$('simpleForm').onsubmit=sSend;
+$('sZipBtn').onclick=function(){
+  function open(){show('post',true);$('postBox').innerHTML='';new daum.Postcode({width:'100%',height:'100%',oncomplete:function(d){
+    $('sZip').value=d.zonecode;$('sAddr1').value=(d.roadAddress||d.jibunAddress)+(d.buildingName?' ('+d.buildingName+')':'');fail('sAddr1','');show('post',false);$('sAddr2').focus()}}).embed($('postBox'))}
+  if(window.daum&&daum.Postcode)return open();
+  var s=el('script');s.src='https://t1.kakaocdn.net/mapjsapi/bundle/postcode/prod/postcode.v2.js';s.onload=open;
+  s.onerror=function(){toast('주소 검색이 열리지 않습니다. 직접 적어 주세요.');$('sAddr1').focus()};document.head.appendChild(s);
+};
 function startReorder(o){
   var rem=Number(o&&o.remainingQty||0);if(!(rem>0))return;
+  /* v19: v2.15 조회 응답(원본 필드)이 있으면 3탭 안 초심플 화면. 마스킹·구버전 응답(원본 필드 없음)만 기존 2탭 방식으로 */
+  if(wal(o.stake)&&txOf(o.tx)&&sval(o.fullReceiver)&&sval(o.rphone)){sOpen(o);return}
   var q=lastLookup||{byTx:false,name:'',phone:'',txid:''};
   panelB.reorder({order:o,query:q,remaining:rem,orderNo:o.orderNo,type:o.type});
   tab('reorder');

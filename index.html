@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<!-- 오륜미네랄 대리점 통합 주문서 v19 (2026-12-29) · 3탭 [남은 N병 재주문하기] → 잔여 수량 전용 초심플 신청 화면(받는 분·연락처·배송지·수량 4칸 · quote→order 자동 · 추가 송금 없음) · 조회 안내 문구 -->
+<!-- 오륜미네랄 대리점 통합 주문서 v20 (2026-12-29) · 섹션 번호 0·1·2·3·4 진한 컬러 원형 배지 강조(제목 진하게 · 카드 포인트 보더 · 3탭 ①~④ 배지) · 기능·문구 무변경 -->
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
 <title>오륜미네랄 대리점 통합 주문서</title>
@@ -11,7 +11,7 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="오륜미네랄 대리점 통합 주문서">
 <meta property="og:description" content="오륜미네랄 대리점 자격 취득 및 재주문 통합 주문서입니다.">
-<meta property="og:image" content="https://oryunagstarter.vercel.app/og-luxury.jpg?v=19">
+<meta property="og:image" content="https://oryunagstarter.vercel.app/og-luxury.jpg?v=20">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -251,6 +251,21 @@ body.v19simple header .wrap>p{display:none}
 #simpleDone .sdlist dt{flex:none;width:72px;color:var(--sub);font-size:14.5px;font-weight:700}
 #simpleDone .sdlist dd{margin:0;flex:1;min-width:0;font-size:16.5px;font-weight:800;color:var(--ink);word-break:break-all}
 #simpleDone .sdpay{display:inline-block;margin:16px 0 18px;padding:8px 18px;border-radius:999px;background:#f2e7f3;color:#6b2f6e;border:1.5px solid #d3bce8;font-weight:800;font-size:15.5px}
+/* ═══════ v20: 섹션 번호 배지 강조 — 0·1·2·3·4 (진한 컬러 원형 배지 · 제목 진하게 · 카드 포인트 보더 · 3탭 ①~④) ═══════ */
+section.card[data-sec]{--sec:#5B2D8E;--sec-hi:#8248C2;--sec-line:#d8c6ec;border-color:var(--sec-line);box-shadow:inset 4px 0 0 0 var(--sec)}
+section.card[data-sec="0"]{--sec:#3F4E63;--sec-hi:#5E7189;--sec-line:#cbd5e0}
+section.card[data-sec="1"]{--sec:#5B2D8E;--sec-hi:#8248C2;--sec-line:#d8c6ec}
+section.card[data-sec="2"]{--sec:#3730A3;--sec-hi:#5B55D1;--sec-line:#c8c5ef}
+section.card[data-sec="3"]{--sec:#0F766E;--sec-hi:#1B9A90;--sec-line:#b6dedb}
+section.card[data-sec="4"]{--sec:#1B6B3F;--sec-hi:#2B9059;--sec-line:#b9dcc7}
+section.card[data-sec]>h2{min-height:46px;margin:0 0 16px;color:#1F1533;font-size:22px;font-weight:800;line-height:1.3;letter-spacing:-.01em}
+section.card[data-sec]>h2 .n{display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;margin:0 12px 0 0;vertical-align:middle;border-radius:50%;background:radial-gradient(circle at 30% 24%,var(--sec-hi) 0%,var(--sec) 74%);color:#fff;font-size:28px;font-weight:800;line-height:1;letter-spacing:0;font-variant-numeric:tabular-nums;box-shadow:0 3px 8px rgba(31,21,51,.24),inset 0 -2px 0 rgba(0,0,0,.14)}
+section.card[data-sec]>h2 .ht{display:inline-block;vertical-align:middle;max-width:calc(100% - 58px)}
+@media(max-width:360px){section.card[data-sec]>h2{min-height:42px;font-size:20px}section.card[data-sec]>h2 .n{width:42px;height:42px;margin-right:10px;font-size:26px}section.card[data-sec]>h2 .ht{max-width:calc(100% - 52px)}}
+#simple label.f .sn{--sn:#5B2D8E;--sn-hi:#8248C2;display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;margin:0 3px 0 0;border-radius:50%;background:radial-gradient(circle at 30% 24%,var(--sn-hi) 0%,var(--sn) 74%);color:#fff;font-size:20px;font-weight:800;line-height:1;vertical-align:middle;position:relative;top:-1px;box-shadow:0 2px 5px rgba(31,21,51,.22)}
+#simple label.f .sn[data-sn="2"]{--sn:#3730A3;--sn-hi:#5B55D1}
+#simple label.f .sn[data-sn="3"]{--sn:#0F766E;--sn-hi:#1B9A90}
+#simple label.f .sn[data-sn="4"]{--sn:#1B6B3F;--sn-hi:#2B9059}
 
 </style>
 </head>
@@ -292,7 +307,7 @@ body.v19simple header .wrap>p{display:none}
   <!-- ═══════════ 1탭 · 자격 취득 (1,000만) ═══════════ -->
   <div id="panelFirst" role="tabpanel" aria-labelledby="tabFirst">
     <form id="firstForm" novalidate autocomplete="on">
-    <section class="card"><h2><span class="n">1</span>금액 확정하고 송금하기</h2>
+    <section class="card" data-sec="1"><h2><span class="n">1</span><span class="ht">금액 확정하고 송금하기</span></h2>
       <!-- v17: 위 = 총 주문 수량(200병 단위 단일 입력 → 주문 금액) · 아래 = 희망 배송 수량(병)(−/+/빠른 선택 · 1~총 주문 수량 자유 정수 · ±10병) -->
       <label class="f" for="aQty">총 주문 수량</label>
       <span class="unit"><input type="text" inputmode="numeric" id="aQty" autocomplete="off" aria-describedby="aUnitHelp"><i>병</i></span>
@@ -330,7 +345,7 @@ body.v19simple header .wrap>p{display:none}
       <p class="note" id="aChainNote"><strong>반드시 BNB 체인(BEP20)으로 보내 주세요.</strong> 다른 네트워크로 보내면 되찾지 못할 수 있습니다. 출금 수수료를 뺀 <strong>도착 금액</strong>이 확정된 금액과 같아야 합니다.</p>
     </section>
 
-    <section class="card"><h2><span class="n">2</span>송금 내역 적기</h2>
+    <section class="card" data-sec="2"><h2><span class="n">2</span><span class="ht">송금 내역 적기</span></h2>
       <label class="f" for="aStake">700만원 DM 스테이킹 주소 (재주문 인증코드)</label>
       <textarea id="aStake" class="mono" rows="2" placeholder="0x…" autocomplete="off" spellcheck="false"></textarea>
       <p class="help">회사 송금 주소가 아닌, 700만원을 직접 스테이킹한 본인 지갑 주소입니다. 이후 대리점 재주문(20병·100만원 단위) 인증코드로 쓰입니다.</p>
@@ -339,7 +354,7 @@ body.v19simple header .wrap>p{display:none}
       <p class="help" id="aTxHelp">회사 지갑으로 300만원 상당 USDT를 보낸 거래번호(TxID)를 붙여넣어 주세요.</p>
     </section>
 
-    <section class="card"><h2><span class="n">3</span>배송받을 곳</h2>
+    <section class="card" data-sec="3"><h2><span class="n">3</span><span class="ht">배송받을 곳</span></h2>
       <label class="f" for="aName">대리점 신청자 이름</label><input type="text" id="aName" autocomplete="name" maxlength="40" placeholder="대리점 신청하시는 분 이름">
       <label class="f" for="aPhone">대리점 신청자 연락처</label><input type="tel" id="aPhone" autocomplete="tel" inputmode="tel" placeholder="010-0000-0000">
       <label class="check"><input type="checkbox" id="aSame" checked><span>대리점 신청자와 동일</span></label>
@@ -352,7 +367,7 @@ body.v19simple header .wrap>p{display:none}
       <label class="f" for="aMemo">배송 메모 (선택)</label><input type="text" id="aMemo" maxlength="150">
     </section>
 
-    <section class="card"><h2><span class="n">4</span>대리점 규약</h2>
+    <section class="card" data-sec="4"><h2><span class="n">4</span><span class="ht">대리점 규약</span></h2>
       <div class="pact" tabindex="0" aria-label="대리점 규약 내용">
         <h3>제1조 목적</h3><p>이 규약은 본사와 대리점이 오륜미네랄을 거래할 때 서로 지킬 기본 사항을 정합니다.</p>
         <h3>제2조 대리점 자격</h3><p>오륜미네랄 200병(1,000만원)을 주문하고 입금이 확인되면 대리점으로 등록됩니다. 자격은 다른 사람에게 넘기거나 빌려줄 수 없습니다.</p>
@@ -385,7 +400,7 @@ body.v19simple header .wrap>p{display:none}
   <!-- ═══════════ 2탭 · 대리점 재주문 (100만) ═══════════ -->
   <div id="panelReorder" role="tabpanel" aria-labelledby="tabReorder" hidden>
     <form id="reForm" novalidate autocomplete="on">
-    <section class="card"><h2><span class="n">0</span>대리점 3종 인증</h2>
+    <section class="card" data-sec="0"><h2><span class="n">0</span><span class="ht">대리점 3종 인증</span></h2>
       <p class="help" style="margin-top:0">대리점 자격 취득 때 등록한 이름·전화번호·700만원 DM 스테이킹 주소와 같아야 합니다.</p>
       <label class="f" for="bName">대리점 이름</label>
       <input type="text" id="bName" autocomplete="name" maxlength="40" placeholder="대리점 등록 이름">
@@ -397,7 +412,7 @@ body.v19simple header .wrap>p{display:none}
       <p class="note" id="bRemainNote" role="status" hidden></p>
     </section>
 
-    <section class="card"><h2><span class="n">1</span>금액 확정하고 송금하기</h2>
+    <section class="card" data-sec="1"><h2><span class="n">1</span><span class="ht">금액 확정하고 송금하기</span></h2>
       <!-- v18: 3탭 조회 카드의 '남은 N병 재주문하기'로 들어온 분할배송 모드 안내(남은 수량 1~N병 자유 정수) -->
       <div class="splitnote" id="bSplitBanner" role="status" hidden>
         <p id="bSplitBannerMain"></p>
@@ -436,13 +451,13 @@ body.v19simple header .wrap>p{display:none}
       <p class="note" id="bChainNote"><strong>반드시 BNB 체인(BEP20)으로 보내 주세요.</strong> 다른 네트워크로 보내면 되찾지 못할 수 있습니다. 출금 수수료를 뺀 <strong>도착 금액</strong>이 확정된 금액과 같아야 합니다.</p>
     </section>
 
-    <section class="card"><h2><span class="n">2</span>송금 내역 적기</h2>
+    <section class="card" data-sec="2"><h2><span class="n">2</span><span class="ht">송금 내역 적기</span></h2>
       <label class="f" for="bTxid" id="bTxLabel">30만원 송금 TxID</label>
       <textarea id="bTxid" class="mono" rows="3" placeholder="0x…" autocomplete="off" spellcheck="false"></textarea>
       <p class="help" id="bTxHelp">회사 지갑으로 30만원 상당 USDT를 보낸 거래번호(TxID)를 붙여넣어 주세요.</p>
     </section>
 
-    <section class="card"><h2><span class="n">3</span>배송받을 곳</h2>
+    <section class="card" data-sec="3"><h2><span class="n">3</span><span class="ht">배송받을 곳</span></h2>
       <label class="f" for="bBuyerName">대리점 이름</label><input type="text" id="bBuyerName" class="mirror" readonly aria-readonly="true" tabindex="-1" placeholder="위 0단계에서 입력">
       <label class="f" for="bBuyerPhone">대리점 연락처</label><input type="tel" id="bBuyerPhone" class="mirror" readonly aria-readonly="true" tabindex="-1" placeholder="위 0단계에서 입력">
       <label class="check"><input type="checkbox" id="bSame" checked><span>대리점과 동일</span></label>
@@ -455,7 +470,7 @@ body.v19simple header .wrap>p{display:none}
       <label class="f" for="bMemo">배송 메모 (선택)</label><input type="text" id="bMemo" maxlength="150">
     </section>
 
-    <section class="card"><h2><span class="n">4</span>대리점 규약</h2>
+    <section class="card" data-sec="4"><h2><span class="n">4</span><span class="ht">대리점 규약</span></h2>
       <div class="pact" tabindex="0" aria-label="대리점 규약 내용">
         <h3>제1조 목적</h3><p>이 규약은 본사와 대리점이 오륜미네랄을 거래할 때 서로 지킬 기본 사항을 정합니다.</p>
         <h3>제2조 대리점 자격</h3><p>오륜미네랄 200병(1,000만원)을 주문하고 입금이 확인되면 대리점으로 등록됩니다. 자격은 다른 사람에게 넘기거나 빌려줄 수 없습니다.</p>
@@ -505,18 +520,18 @@ body.v19simple header .wrap>p{display:none}
         <div class="sbadge" id="sBadge" role="status"></div>
         <h2>잔여 수량 배송 신청</h2>
         <p class="slead">배송받으실 분·주소·수량만 확인해 주세요.</p>
-        <label class="f" for="sReceiver">① 받는 분 이름</label>
+        <label class="f" for="sReceiver"><span class="sn" data-sn="1">①</span> 받는 분 이름</label>
         <input type="text" id="sReceiver" autocomplete="name" maxlength="40" placeholder="배송받으실 분 이름">
         <p class="err" id="sReceiverErr" role="alert" hidden></p>
-        <label class="f" for="sRphone">② 받는 분 연락처</label>
+        <label class="f" for="sRphone"><span class="sn" data-sn="2">②</span> 받는 분 연락처</label>
         <input type="tel" id="sRphone" autocomplete="tel" inputmode="tel" placeholder="010-0000-0000" maxlength="16">
         <p class="err" id="sRphoneErr" role="alert" hidden></p>
-        <label class="f" for="sAddr1">③ 배송지</label>
+        <label class="f" for="sAddr1"><span class="sn" data-sn="3">③</span> 배송지</label>
         <div class="row"><input type="text" id="sZip" inputmode="numeric" placeholder="우편번호" aria-label="우편번호" maxlength="10"><button type="button" class="btn line" id="sZipBtn">주소 검색</button></div>
         <div style="height:9px"></div><input type="text" id="sAddr1" placeholder="도로명 주소" maxlength="140">
         <p class="err" id="sAddr1Err" role="alert" hidden></p>
         <div style="height:9px"></div><input type="text" id="sAddr2" placeholder="동·호수 등 상세 주소" aria-label="상세 주소" maxlength="55">
-        <label class="f" for="sQty">④ 배송받을 수량(병)</label>
+        <label class="f" for="sQty"><span class="sn" data-sn="4">④</span> 배송받을 수량(병)</label>
         <div class="qty"><button type="button" id="sMinus" aria-label="배송 수량 10병 줄이기">−</button><span class="unit"><input type="text" inputmode="numeric" id="sQty" autocomplete="off" aria-describedby="sQtyHelp"><i>병</i></span><button type="button" id="sPlus" aria-label="배송 수량 10병 늘리기">+</button></div>
         <p class="help" id="sQtyHelp"></p>
         <p class="err" id="sQtyErr" role="alert" hidden></p>

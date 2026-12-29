@@ -418,7 +418,7 @@ input.mirror{background:#f1f4f1;color:var(--sub)}
         <div class="copy"><button type="button" class="btn small" id="bCpAddr">주소 복사</button><button type="button" class="btn line small" id="bCpAmt" hidden>금액 복사</button></div>
         <p class="help" id="bPayHelp">위에서 금액을 확정한 뒤 송금해 주세요.</p>
       </div>
-      <p class="note"><strong>반드시 BNB 체인(BEP20)으로 보내 주세요.</strong> 다른 네트워크로 보내면 되찾지 못할 수 있습니다. 출금 수수료를 뺀 <strong>도착 금액</strong>이 확정된 금액과 같아야 합니다.</p>
+      <p class="note" id="bChainNote"><strong>반드시 BNB 체인(BEP20)으로 보내 주세요.</strong> 다른 네트워크로 보내면 되찾지 못할 수 있습니다. 출금 수수료를 뺀 <strong>도착 금액</strong>이 확정된 금액과 같아야 합니다.</p>
     </section>
 
     <section class="card"><h2><span class="n">2</span>송금 내역 적기</h2>
@@ -2336,6 +2336,7 @@ function Panel(prefix,mode){
       help('');
     }
     show(E('Quick'),!on);
+    if(E('ChainNote'))show(E('ChainNote'),!on); /* 분할배송 모드에서는 입금 안내(BNB 체인 주의) 숨김 */
   }
   function splitStep(d){ /* ±10병: 10 단위 경계로 이동 (100 − → 90, 10 − → 1, 95 + → 100) */
     var n=qty;

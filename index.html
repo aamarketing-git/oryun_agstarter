@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<!-- 오륜미네랄 대리점 통합 주문서 v20 (2026-12-29) · 섹션 번호 0·1·2·3·4 진한 컬러 원형 배지 강조(제목 진하게 · 카드 포인트 보더 · 3탭 ①~④ 배지) · 기능·문구 무변경 -->
+<!-- 오륜미네랄 대리점 통합 주문서 v21 (2026-12-29) · 3탭 주문·배송 조회 카드의 대리점 축하 이미지·문구 삭제(1탭 자격 취득 접수 완료 화면 축하 배너만 유지) · [대리점 재주문 탭으로 가기] 보조 버튼만 유지 -->
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
 <title>오륜미네랄 대리점 통합 주문서</title>
@@ -11,7 +11,7 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="오륜미네랄 대리점 통합 주문서">
 <meta property="og:description" content="오륜미네랄 대리점 자격 취득 및 재주문 통합 주문서입니다.">
-<meta property="og:image" content="https://oryunagstarter.vercel.app/og-luxury.jpg?v=20">
+<meta property="og:image" content="https://oryunagstarter.vercel.app/og-luxury.jpg?v=21">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -266,6 +266,8 @@ section.card[data-sec]>h2 .ht{display:inline-block;vertical-align:middle;max-wid
 #simple label.f .sn[data-sn="2"]{--sn:#3730A3;--sn-hi:#5B55D1}
 #simple label.f .sn[data-sn="3"]{--sn:#0F766E;--sn-hi:#1B9A90}
 #simple label.f .sn[data-sn="4"]{--sn:#1B6B3F;--sn-hi:#2B9059}
+/* ═══════ v21: 3탭 조회 카드 대리점 축하 이미지·문구 삭제 · [대리점 재주문 탭으로 가기] 보조 버튼 ═══════ */
+.ord .reorderTab{margin-top:10px}
 
 </style>
 </head>
@@ -2733,11 +2735,7 @@ function card(o){
   var s=el('section','card ord'),t=el('div','top');
   t.appendChild(el('span','',o.orderNo+' · '+(o.type==='자격취득'?'대리점 자격 취득':'대리점 재주문')));
   t.appendChild(el('span','',o.date));s.appendChild(t);
-  if(o.type==='자격취득'&&o.agentConfirmed){
-    var c=el('div','welcome'),m=el('img','cheer');m.src='mascot.webp';m.alt='';c.appendChild(m);
-    c.appendChild(el('h4','','대리점이 되신 것을 축하드립니다!'));
-    c.appendChild(el('p','','이제 대리점만의 가격으로 오륜미네랄을 만나실 수 있습니다. 대리점 재주문 탭에서 100만원 단위로 주문해 보세요.'));
-    var k=el('button','btn','대리점 재주문 탭으로 가기');k.type='button';k.onclick=function(){tab('reorder');window.scrollTo(0,0)};c.appendChild(k);s.appendChild(c)}
+  /* v21 — 조회 카드의 대리점 축하 이미지·문구 삭제(자격 취득 접수 완료 화면 #done 축하 배너만 유지). 대리점 재주문 탭 이동 버튼은 카드 맨 아래 깔끔한 보조 버튼으로 유지 */
   var ds=o.deliveryStatus||'준비중';
   var hd=el('div','ordhead');
   hd.appendChild(el('span','badge '+(BADGE[ds]||'sready'),ds));
@@ -2785,6 +2783,12 @@ function card(o){
     s.appendChild(rb);
   }else{
     s.appendChild(el('p','allsent','✓ 전체 수량 배송 완료'));
+  }
+  /* v21 — 자격 취득 확정 주문에만 [대리점 재주문 탭으로 가기] 보조 버튼(축하 이미지·문구 없음) */
+  if(o.type==='자격취득'&&o.agentConfirmed){
+    var kt=el('button','btn line reorderTab','대리점 재주문 탭으로 가기');kt.type='button';
+    kt.id='reorderTab-'+String(o.orderNo||'').replace(/[^A-Za-z0-9-]/g,'');kt.setAttribute('data-order',o.orderNo||'');
+    kt.onclick=function(){tab('reorder');window.scrollTo(0,0)};s.appendChild(kt);
   }
   return s;
 }

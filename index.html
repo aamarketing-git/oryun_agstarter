@@ -2242,13 +2242,28 @@ function Panel(prefix,mode){
     E('PayAmt').textContent=r?'위 '+man(payK).replace(' ','')+' 상당 USDT('+tether(payU)+' USDT)만 아래 회사 지갑으로 보내 주세요.':'금액이 표시되면 그 금액만 아래 회사 지갑으로 보내 주세요.';
     E('TxLabel').textContent=man(payK).replace(' ','')+' 송금 TxID';
     E('TxHelp').textContent='회사 지갑으로 '+man(payK).replace(' ','')+' 상당 USDT('+(r?tether(payU):'–')+' USDT)를 보낸 거래번호(TxID)를 붙여넣어 주세요.';
+    if(split){
+      /* v18 — 분할배송 모드: 원 주문의 같은 TxID로 남은 수량만 신청 · 추가 송금 없음(금액은 0으로 표시하고 입금 주소·QR 숨김) */
+      E('SLabel').textContent='분할배송 · 추가 송금 없음';
+      E('SUsdt').firstChild.nodeValue='0';
+      E('SKrw30').textContent='이미 결제된 주문입니다';
+      E('SplitSub').textContent='(추가 송금 X)';
+      E('SStakeUsdt').firstChild.nodeValue='0';
+      E('SplitNote').textContent='같은 TxID로 남은 수량만 분할배송 신청합니다. 새로 송금하실 금액은 없습니다.';
+      E('PayAmt').textContent='추가로 보내실 금액은 없습니다.';
+      E('TxLabel').textContent='원 주문 TxID (같은 TxID · 분할배송)';
+      E('TxHelp').textContent='원 주문에 쓰신 같은 TxID를 그대로 둡니다. 이미 결제된 주문이라 추가 송금은 없습니다.';
+      E('LockBtn').textContent='접수 준비하기 (시세 확인)';
+    }else if(!isFirst){
+      E('LockBtn').textContent='이 시세로 금액 확정하기';
+    }
     show(E('PayAmt'),!!quote);
     show(E('LockBtn'),!quote);show(E('LockHelp'),!quote&&!!cfg.wallet);show(E('Pay'),!!quote);
     show(E('NoWallet'),!cfg.wallet);address();
   }
   /** 입금 주소와 QR. 주소가 바뀌면 QR도 같이 새로 그립니다 */
   function address(){
-    show(E('PayBox'),!!cfg.wallet);show(E('CpAmt'),!!lockedNow());show(E('PayHelp'),!lockedNow());
+    show(E('PayBox'),!!cfg.wallet&&!split);show(E('CpAmt'),!!lockedNow());show(E('PayHelp'),!lockedNow());
     if(!cfg.wallet||shown===cfg.wallet)return;
     shown=cfg.wallet;E('PayAddr').textContent=shown;
     var g=qrcode(0,'M');g.addData(shown);g.make();E('Qr').innerHTML=g.createSvgTag({cellSize:4,margin:4,scalable:true})}

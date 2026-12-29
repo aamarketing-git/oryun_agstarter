@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<!-- 오륜미네랄 대리점 통합 주문서 v17 (2026-12-29) · 1탭 위 총 주문 수량(200병 단위 입력 → 주문 금액) · 아래 희망 배송 수량(병)(-/+ ±10병·자유 정수 입력·빠른 선택) 순서 -->
+<!-- 오륜미네랄 대리점 통합 주문서 v18 (2026-12-29) · 3탭 조회 카드 [남은 N병 재주문하기] → 2탭 프리필 + 남은 수량 1~N병 자유 정수(±10병 · 수정 가능) -->
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
 <title>오륜미네랄 대리점 통합 주문서</title>
@@ -11,7 +11,7 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="오륜미네랄 대리점 통합 주문서">
 <meta property="og:description" content="오륜미네랄 대리점 자격 취득 및 재주문 통합 주문서입니다.">
-<meta property="og:image" content="https://oryunagstarter.vercel.app/og-luxury.jpg?v=17">
+<meta property="og:image" content="https://oryunagstarter.vercel.app/og-luxury.jpg?v=18">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -226,6 +226,16 @@ input.mirror{background:#f1f4f1;color:var(--sub)}
 .congrats .cgline{display:block;width:46px;height:2px;margin:13px auto 0;border-radius:2px;background:linear-gradient(90deg,#c9a24a,#8e6cc0)}
 #aShipGuide{margin:0 0 7px}
 #aShipGuide strong{color:#6b2f6e}
+/* ═══════ v18: 조회 카드 [남은 N병 재주문하기] · 2탭 분할배송 모드 ═══════ */
+.ord .reorder{margin-top:14px;background:linear-gradient(135deg,#4a2170,#6b2f6e 55%,#8e6cc0);box-shadow:0 6px 16px rgba(65,26,68,.22);letter-spacing:-.01em}
+.ord .reorder:active{filter:brightness(.95)}
+.ord .allsent{margin:12px 0 0;padding:9px 12px;border-radius:10px;background:var(--soft);color:var(--sub);font-size:14px;font-weight:700;text-align:center}
+.splitnote{margin:0 0 14px;padding:13px 15px;border-radius:12px;border:1.5px solid #d3bce8;background:linear-gradient(160deg,#f7f1fc,#fff);color:#411a44}
+.splitnote p{margin:0;font-size:15.5px;line-height:1.5;font-weight:700}
+.splitnote p b{font-weight:800;color:#6b2f6e;font-size:16.5px}
+.splitnote .ssub{margin-top:5px;font-size:13.5px;font-weight:600;color:#5a4260}
+.splitnote .sclose{display:inline-block;margin-top:8px;padding:5px 11px;border:1px solid #b9a2d6;border-radius:8px;background:#fff;color:#6b2f6e;font-size:13px;font-weight:700;cursor:pointer;min-height:0}
+.splitnote+.f{margin-top:0}
 
 </style>
 </head>
@@ -373,7 +383,13 @@ input.mirror{background:#f1f4f1;color:var(--sub)}
     </section>
 
     <section class="card"><h2><span class="n">1</span>금액 확정하고 송금하기</h2>
-      <label class="f" for="bQty">주문 수량 (20병 = 100만원 단위)</label>
+      <!-- v18: 3탭 조회 카드의 '남은 N병 재주문하기'로 들어온 분할배송 모드 안내(남은 수량 1~N병 자유 정수) -->
+      <div class="splitnote" id="bSplitBanner" role="status" hidden>
+        <p id="bSplitBannerMain"></p>
+        <p class="ssub" id="bSplitBannerSub"></p>
+        <button type="button" class="sclose" id="bSplitBannerEnd">분할배송 그만두기</button>
+      </div>
+      <label class="f" for="bQty" id="bQtyLabel">주문 수량 (20병 = 100만원 단위)</label>
       <div class="qty"><button type="button" id="bMinus" aria-label="수량 줄이기">−</button><span class="unit"><input type="text" inputmode="numeric" id="bQty" autocomplete="off"><i>병</i></span><button type="button" id="bPlus" aria-label="수량 늘리기">+</button></div>
       <div class="quick" id="bQuick"></div>
       <label class="f" for="bKrw">주문 금액</label>
@@ -2195,7 +2211,7 @@ function Panel(prefix,mode){
   var E=function(s){return $(prefix+s)};
   var isFirst=mode==='first';
   var SKEY=isFirst?'1':'2';
-  var quote=null,qty=0,shipQty=0,shown='';
+  var quote=null,qty=0,shipQty=0,shown='',split=null; /* v18: split = 3탭 조회 카드의 '남은 N병 재주문하기'로 들어온 분할배송 모드 {rem, orderNo} */
   function unit(){return isFirst?cfg.firstQty:cfg.agencyUnit}
   function maxQty(){return Math.floor(10000/unit())*unit()}
   function fit(n){var u=unit();return Math.min(maxQty(),Math.max(u,Math.ceil((n||0)/u-1e-9)*u))}
@@ -2205,6 +2221,7 @@ function Panel(prefix,mode){
     if(!cfg)return;
     var krw=qty*cfg.unitPrice,r=quote?quote.rate:cfg.rate;
     if(isFirst){E('Minus').disabled=shipQty<=1;E('Plus').disabled=shipQty>=qty;}
+    else if(split){E('Minus').disabled=qty<=1;E('Plus').disabled=qty>=split.rem;}
     else{E('Minus').disabled=qty<=unit();E('Plus').disabled=qty>=maxQty();}
     if(document.activeElement!==E('Qty'))E('Qty').value=qty.toLocaleString();
     shipUI();
@@ -2286,6 +2303,97 @@ function Panel(prefix,mode){
     E('ShipQty').addEventListener('blur',shipFinal);
     E('ShipQty').addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();this.blur()}});
   }
+  /* v18 — 2탭 분할배송 모드: 남은 N병 안에서 1~N병 자유 정수(±10병) · 조회에서 넘어온 값은 전부 수정 가능 */
+  function splitMsg(){return '남은 배송 가능 수량은 '+split.rem.toLocaleString()+'병입니다. 1 ~ '+split.rem.toLocaleString()+'병 사이로 입력해 주세요.'}
+  function splitUI(){
+    if(isFirst)return;
+    var note=E('SplitBanner'),on=!!split;
+    if(note)show(note,on);
+    if(on){
+      E('SplitBannerMain').innerHTML='남은 배송 가능 수량은 <b>'+split.rem.toLocaleString()+'병</b>입니다. (1 ~ '+split.rem.toLocaleString()+'병 사이에서 원하는 수량을 입력해 주세요.)';
+      E('SplitBannerSub').textContent='원 주문 '+split.orderNo+' · 같은 TxID로 분할배송 — 추가 송금 없이 접수됩니다.';
+      if(E('QtyLabel'))E('QtyLabel').textContent='이번에 받을 수량 (1 ~ '+split.rem.toLocaleString()+'병)';
+      E('Minus').setAttribute('aria-label','10병 줄이기');E('Plus').setAttribute('aria-label','10병 늘리기');
+      E('UnitHelp').textContent='−/+ 버튼은 10병씩 조절됩니다. 1 ~ '+split.rem.toLocaleString()+'병 사이에서 원하는 수량을 직접 적어도 됩니다.';
+    }else{
+      if(E('QtyLabel'))E('QtyLabel').textContent='주문 수량 (20병 = 100만원 단위)';
+      E('Minus').setAttribute('aria-label','수량 줄이기');E('Plus').setAttribute('aria-label','수량 늘리기');
+      help('');
+    }
+    show(E('Quick'),!on);
+  }
+  function splitStep(d){ /* ±10병: 10 단위 경계로 이동 (100 − → 90, 10 − → 1, 95 + → 100) */
+    var n=qty;
+    if(d>0)n=(n%10===0)?n+10:Math.ceil(n/10)*10;
+    else n=(n%10===0)?n-10:Math.floor(n/10)*10;
+    if(!(n>=1))n=1;if(n>split.rem)n=split.rem;
+    qty=n;var i=E('Qty');if(i)i.value=String(qty);fail(prefix+'Qty','');draw();
+  }
+  function splitTyping(){
+    var i=E('Qty');if(!i||!split)return;
+    var raw=String(i.value||'').replace(/[^0-9]/g,'').slice(0,6);
+    i.value=raw;
+    if(raw===''){fail(prefix+'Qty','');return}
+    var n=Number(raw),ok=n>=1&&n<=split.rem;
+    fail(prefix+'Qty',ok?'':splitMsg());
+    if(ok){qty=n;E('Minus').disabled=qty<=1;E('Plus').disabled=qty>=split.rem;draw();}
+  }
+  function splitFinal(){
+    var i=E('Qty');if(!i||!split)return;
+    var raw=String(i.value||'').replace(/[^0-9]/g,'');
+    var n=raw===''?split.rem:Number(raw);
+    if(!(n>=1))n=1;if(n>split.rem)n=split.rem;
+    qty=n;i.value=String(qty);fail(prefix+'Qty','');draw();
+  }
+  function splitKrwTyping(i){
+    var digits=i.value.replace(/[^0-9]/g,'').slice(0,12);
+    i.value=digits.replace(/\B(?=(\d{3})+$)/g,',');
+    if(digits===''||!split)return;
+    var n=Math.round(Number(digits)/cfg.unitPrice);
+    if(n>=1&&n<=split.rem){qty=n;draw();}
+  }
+  function splitKrwFinal(i){
+    if(!split)return;
+    var digits=i.value.replace(/[^0-9]/g,'');
+    var n=digits===''?qty:Math.round(Number(digits)/cfg.unitPrice);
+    if(!(n>=1))n=1;if(n>split.rem)n=split.rem;
+    qty=n;draw();
+  }
+  function setSplit(info){
+    if(isFirst)return;
+    split=info||null;
+    if(split&&!(Number(split.rem)>=1))split=null;
+    fail(prefix+'Qty','');
+    if(split)qty=Number(split.rem);else qty=fit(qty||unit());
+    splitUI();draw();
+  }
+  function sval(v){v=(v==null?'':String(v)).trim();return v.indexOf('*')>=0?'':v}
+  function reorder(info){ /* 3탭 조회 카드의 [남은 N병 재주문하기] → 2탭 프리필(응답 전체 필드 우선 · 없으면 조회 입력값 폴백) · 전부 수정 가능 */
+    if(isFirst)return;
+    info=info||{};
+    var o=info.order||{},q=info.query||{},byTx=!!q.byTx;
+    function setv(id,v){var e=E(id);if(e&&v!=null&&v!=='')e.value=v}
+    ['Name','Phone','Stake','Txid','Receiver','Rphone','Zip','Addr1','Addr2'].forEach(function(s){var e=E(s);if(e)e.value=''});
+    ['Name','Phone','Stake','Txid','Receiver','Rphone','Zip','Addr1','Addr2','Qty','Krw'].forEach(function(s){fail(prefix+s,'')});
+    var rc=sval(o.fullReceiver)||sval(o.receiver),rp=sval(o.rphone)||sval(o.phone);
+    var nm=rc||(byTx?'':String(q.name||'').trim());
+    var ph=rp?tel(rp):(byTx?'':tel(String(q.phone||'')));
+    setv('Name',nm);setv('Phone',ph);
+    setv('Stake',sval(o.stake));
+    setv('Txid',sval(o.tx)||(byTx?txOf(q.txid):''));
+    /* 받는 분·주소: 전체 필드(zip·addr·addrDetail·address) 우선, 없으면 마스킹 안 된 우편번호만 */
+    var zip=sval(o.zip),a1=sval(o.addr)||sval(o.addr1),a2=sval(o.addrDetail)||sval(o.addr2);
+    var full=sval(o.address),m=/^\((\d{5})\)\s*/.exec(full);
+    if(full){if(m){zip=zip||m[1];full=full.slice(m[0].length).trim()}a1=a1||full}
+    if(!zip){var mz=/^\((\d{5})\)/.exec(String(o.address||''));if(mz)zip=mz[1]}
+    setv('Zip',zip);setv('Addr1',a1);setv('Addr2',a2);
+    setv('Receiver',rc);setv('Rphone',rp?tel(rp):'');
+    var nv=E('Name').value.trim(),pv=E('Phone').value.trim(),rv=E('Receiver').value.trim(),rpv=E('Rphone').value.trim();
+    E('Same').checked=!(rv||rpv)||(rv===nv&&rpv===pv);
+    mirrorBuyer();if(E('Same').checked)copyBuyer();
+    setSplit(info.remaining>0?{rem:Number(info.remaining),orderNo:info.orderNo||'',type:info.type||''}:null);
+    window.scrollTo(0,0);
+  }
   function help(m){E('UnitHelp').textContent=m||unit().toLocaleString()+'병('+won(unit()*cfg.unitPrice)+') 단위로 주문합니다. 직접 적거나 버튼을 누르세요.'}
   function setQty(n,typed){
     var prev=qty;qty=fit(n);store.set('n'+SKEY,qty);
@@ -2297,14 +2405,15 @@ function Panel(prefix,mode){
       fail(prefix+'ShipQty','');
     }
     help(typed&&n!==qty?unit()+'병 단위라서 '+qty.toLocaleString()+'병, '+won(qty*cfg.unitPrice)+'으로 맞췄습니다.':'');draw()}
-  E('Minus').onclick=function(){isFirst?shipStep(-10):setQty(qty-unit())};
-  E('Plus').onclick=function(){isFirst?shipStep(10):setQty(qty+unit())};
+  E('Minus').onclick=function(){isFirst?shipStep(-10):(split?splitStep(-10):setQty(qty-unit()))};
+  E('Plus').onclick=function(){isFirst?shipStep(10):(split?splitStep(10):setQty(qty+unit()))};
+  if(E('SplitBannerEnd'))E('SplitBannerEnd').onclick=function(){setSplit(null)};
   function field(i,per){
     function num(){return Number(i.value.replace(/\D/g,'').slice(0,12))/per()}
     i.onfocus=function(){i.select()};
-    // 적는 동안에도 단위에 맞는 값이면 금액을 바로 계산합니다
-    i.oninput=function(){var n=num();i.value=i.value.replace(/\D/g,'').slice(0,12).replace(/\B(?=(\d{3})+$)/g,',');if(n&&fit(n)===n)setQty(n)};
-    i.onblur=function(){setQty(num(),true)};
+    // 적는 동안에도 단위에 맞는 값이면 금액을 바로 계산합니다 (v18: 2탭 분할배송 모드에서는 1~N병 자유 정수)
+    i.oninput=function(){if(!isFirst&&split){if(i===E('Krw'))splitKrwTyping(i);else setTimeout(splitTyping,0);return}var n=num();i.value=i.value.replace(/\D/g,'').slice(0,12).replace(/\B(?=(\d{3})+$)/g,',');if(n&&fit(n)===n)setQty(n)};
+    i.onblur=function(){if(!isFirst&&split){if(i===E('Krw'))splitKrwFinal(i);else splitFinal();return}setQty(num(),true)};
     i.onkeydown=function(e){if(e.key==='Enter'){e.preventDefault();i.blur()}}}
   field(E('Qty'),function(){return 1});field(E('Krw'),function(){return cfg.unitPrice});
   function quicks(){E('Quick').textContent='';(isFirst?[1,2,3]:[1,2,5,10]).forEach(function(k){var b=el('button','',(k*unit()).toLocaleString()+'병');b.type='button';b.dataset.q=k*unit();b.onclick=function(){setQty(+b.dataset.q)};E('Quick').appendChild(b)})}
@@ -2375,12 +2484,17 @@ function Panel(prefix,mode){
     $('okNo').textContent=j.orderNo;
     var dq=(j.qty!=null?j.qty:data.qty);
     var dship=(j.shipQty!=null?Number(j.shipQty):(data&&data.shipQty!=null?Number(data.shipQty):dq));
-    $('okSum').textContent=dq.toLocaleString()+'병 · 회사 송금 '+won(okK)+' · '+tether(okU)+' USDT'+(isFirst&&dship<dq?' · 이번 배송 '+dship.toLocaleString()+'병':'');
+    $('okSum').textContent=(split&&!isFirst)?dq.toLocaleString()+'병 · 분할배송 (원 주문 '+split.orderNo+')':dq.toLocaleString()+'병 · 회사 송금 '+won(okK)+' · '+tether(okU)+' USDT'+(isFirst&&dship<dq?' · 이번 배송 '+dship.toLocaleString()+'병':'');
     if(isFirst){
       /* v15 — 자격 취득 완료 축하 배너 (제목·본문) */
       show('congrats',true);$('doneTitle').hidden=true;$('doneTitle').textContent='';
       $('doneMsg').textContent='';$('doneMsg').hidden=true;
       $('doneAfter').textContent='입금이 확인되면 대리점으로 등록되고 배송을 준비합니다. 다음 주문부터는 대리점 재주문(100만) 탭을 이용해 주세요.';
+    }else if(split){
+      show('congrats',false);$('doneTitle').hidden=false;
+      $('doneTitle').innerHTML='분할배송이<br>접수되었습니다';
+      $('doneMsg').textContent='';$('doneMsg').hidden=true;
+      $('doneAfter').textContent='주문 상태는 주문·배송 조회에서 확인할 수 있습니다.';
     }else{
       show('congrats',false);$('doneTitle').hidden=false;
       $('doneTitle').innerHTML='대리점 재주문이<br>접수되었습니다';
@@ -2434,9 +2548,17 @@ function Panel(prefix,mode){
       need('Addr1',addr1.length>4,'배송받을 주소를 적어 주세요.');
       need('Pact',E('Pact').checked,'대리점 규약을 읽고 동의해 주세요.');
       need('Privacy',E('Privacy').checked,'동의해야 주문을 접수할 수 있습니다.');
+      if(split){ /* v18: 분할배송 모드 — 입력칸에 적힌 1~N병 정수를 그대로 qty · shipQty 로 확인 */
+        var qin=E('Qty'),qraw=String(qin.value||'').replace(/[^0-9]/g,'');
+        var qn=qraw===''?split.rem:Number(qraw);
+        need('Qty',qn>=1&&qn<=split.rem,splitMsg());
+        if(qn>=1&&qn<=split.rem){qty=qn;draw()}
+      }
       if(bad.length){$(bad[0]).focus();$(bad[0]).scrollIntoView({block:'center'});return}
-      send({type:'agency_3070',name:name,phone:phone,stake:w.toLowerCase(),qty:qty,quote:quote,txid:tx,receiver:receiver,rphone:rphone,
-        zip:E('Zip').value.trim(),addr:addr,memo:E('Memo').value,pact:true,privacy:true,agreedAt:new Date().toISOString()});
+      var pay={type:'agency_3070',name:name,phone:phone,stake:w.toLowerCase(),qty:qty,quote:quote,txid:tx,receiver:receiver,rphone:rphone,
+        zip:E('Zip').value.trim(),addr:addr,memo:E('Memo').value,pact:true,privacy:true,agreedAt:new Date().toISOString()};
+      if(split)pay.shipQty=qty;
+      send(pay);
     }
   }
   (isFirst?$('firstForm'):$('reForm')).onsubmit=onSubmit;
@@ -2449,7 +2571,7 @@ function Panel(prefix,mode){
     setQty(store.get('n'+SKEY)||unit());
   }
   panels.push({draw:draw,tick:tick,init:init,send:send});
-  return {init:init,draw:draw,tick:tick,send:send,sendPending:function(){var p=store.get('p'+SKEY);if(p)send(p)}};
+  return {init:init,draw:draw,tick:tick,send:send,reorder:reorder,sendPending:function(){var p=store.get('p'+SKEY);if(p)send(p)}};
 }
 function drawAll(){panels.forEach(function(p){p.draw()})}
 var panelA=Panel('a','first'),panelB=Panel('b','agency_3070');
@@ -2477,6 +2599,7 @@ function find(){
   if(byTx){d={txid:txOf($('fTx').value)};if(!d.txid){$('findErr').textContent='0x로 시작하는 66자리 거래번호를 넣어 주세요.';return}}
   else{d={name:$('fName').value.trim(),phone:$('fPhone').value};if(!d.name||d.phone.replace(/\D/g,'').length<9){$('findErr').textContent='대리점 이름과 연락처를 모두 적어 주세요.';return}}
   if(!ON){$('findErr').textContent='미리보기 상태라 조회할 수 없습니다. 구글시트를 연결하면 사용할 수 있습니다.';return}
+  lastLookup={byTx:byTx,name:$('fName').value.trim(),phone:$('fPhone').value,txid:$('fTx').value.trim()};
   b.disabled=true;b.textContent='찾는 중…';
   call('lookup',d).then(function(j){
     if(!j.total){box.appendChild(el('section','card','일치하는 주문이 없습니다. 주문할 때 적은 이름·연락처와 같은지 확인하거나 TxID로 찾아 보세요.'));return}
@@ -2560,7 +2683,27 @@ function card(o){
     sb.appendChild(ul);
   }
   s.appendChild(sb);
+  /* v18 — 남은 수량이 있으면 눈에 띄는 [남은 N병 재주문하기] 버튼(2탭으로 프리필 이동) · 남은 0이면 '전체 수량 배송 완료' 표시 */
+  if(rem>0){
+    var rb=el('button','btn reorder','남은 '+rem.toLocaleString()+'병 재주문하기');
+    rb.type='button';rb.id='reorder-'+String(o.orderNo||'').replace(/[^A-Za-z0-9-]/g,'');
+    rb.setAttribute('data-order',o.orderNo||'');
+    rb.onclick=function(){startReorder(o)};
+    s.appendChild(rb);
+  }else{
+    s.appendChild(el('p','allsent','✓ 전체 수량 배송 완료'));
+  }
   return s;
+}
+/* v18 — 조회 결과 카드의 [남은 N병 재주문하기]: 2탭으로 이동 + 조회 결과/입력값으로 프리필(전부 수정 가능) + 남은 수량 분할배송 모드 */
+var lastLookup=null;
+function startReorder(o){
+  var rem=Number(o&&o.remainingQty||0);if(!(rem>0))return;
+  var q=lastLookup||{byTx:false,name:'',phone:'',txid:''};
+  panelB.reorder({order:o,query:q,remaining:rem,orderNo:o.orderNo,type:o.type});
+  tab('reorder');
+  window.scrollTo(0,0);
+  toast('남은 '+rem.toLocaleString()+'병 재주문 정보를 불러왔습니다');
 }
 
 /* 캐릭터를 누르면 음성 안내. 파일을 못 틀면 기기의 한국어 읽기 기능을 씁니다 */

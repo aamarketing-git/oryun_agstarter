@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<!-- 오륜미네랄 대리점 통합 주문서 v21 (2026-12-29) · 3탭 주문·배송 조회 카드의 대리점 축하 이미지·문구 삭제(1탭 자격 취득 접수 완료 화면 축하 배너만 유지) · [대리점 재주문 탭으로 가기] 보조 버튼만 유지 -->
+<!-- 오륜미네랄 대리점 통합 주문서 v22 (2026-12-30) · 3탭 주문·배송 조회 카드의 [남은 N병 주문하기] 버튼 문구 변경(재주문하기 → 주문하기) -->
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
 <title>오륜미네랄 대리점 통합 주문서</title>
@@ -11,7 +11,7 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="오륜미네랄 대리점 통합 주문서">
 <meta property="og:description" content="오륜미네랄 대리점 자격 취득 및 재주문 통합 주문서입니다.">
-<meta property="og:image" content="https://oryunagstarter.vercel.app/og-luxury.jpg?v=21">
+<meta property="og:image" content="https://oryunagstarter.vercel.app/og-luxury.jpg?v=22">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -226,7 +226,7 @@ input.mirror{background:#f1f4f1;color:var(--sub)}
 .congrats .cgline{display:block;width:46px;height:2px;margin:13px auto 0;border-radius:2px;background:linear-gradient(90deg,#c9a24a,#8e6cc0)}
 #aShipGuide{margin:0 0 7px}
 #aShipGuide strong{color:#6b2f6e}
-/* ═══════ v18: 조회 카드 [남은 N병 재주문하기] · 2탭 분할배송 모드 ═══════ */
+/* ═══════ v18: 조회 카드 [남은 N병 주문하기] · 2탭 분할배송 모드 ═══════ */
 .ord .reorder{margin-top:14px;background:linear-gradient(135deg,#4a2170,#6b2f6e 55%,#8e6cc0);box-shadow:0 6px 16px rgba(65,26,68,.22);letter-spacing:-.01em}
 .ord .reorder:active{filter:brightness(.95)}
 .ord .allsent{margin:12px 0 0;padding:9px 12px;border-radius:10px;background:var(--soft);color:var(--sub);font-size:14px;font-weight:700;text-align:center}
@@ -415,7 +415,7 @@ section.card[data-sec]>h2 .ht{display:inline-block;vertical-align:middle;max-wid
     </section>
 
     <section class="card" data-sec="1"><h2><span class="n">1</span><span class="ht">금액 확정하고 송금하기</span></h2>
-      <!-- v18: 3탭 조회 카드의 '남은 N병 재주문하기'로 들어온 분할배송 모드 안내(남은 수량 1~N병 자유 정수) -->
+      <!-- v18: 3탭 조회 카드의 '남은 N병 주문하기'로 들어온 분할배송 모드 안내(남은 수량 1~N병 자유 정수) -->
       <div class="splitnote" id="bSplitBanner" role="status" hidden>
         <p id="bSplitBannerMain"></p>
         <p class="ssub" id="bSplitBannerSub"></p>
@@ -2290,7 +2290,7 @@ function Panel(prefix,mode){
   var E=function(s){return $(prefix+s)};
   var isFirst=mode==='first';
   var SKEY=isFirst?'1':'2';
-  var quote=null,qty=0,shipQty=0,shown='',split=null; /* v18: split = 3탭 조회 카드의 '남은 N병 재주문하기'로 들어온 분할배송 모드 {rem, orderNo} */
+  var quote=null,qty=0,shipQty=0,shown='',split=null; /* v18: split = 3탭 조회 카드의 '남은 N병 주문하기'로 들어온 분할배송 모드 {rem, orderNo} */
   function unit(){return isFirst?cfg.firstQty:cfg.agencyUnit}
   function maxQty(){return Math.floor(10000/unit())*unit()}
   function fit(n){var u=unit();return Math.min(maxQty(),Math.max(u,Math.ceil((n||0)/u-1e-9)*u))}
@@ -2463,7 +2463,7 @@ function Panel(prefix,mode){
     splitUI();draw();
   }
   function sval(v){v=(v==null?'':String(v)).trim();return v.indexOf('*')>=0?'':v}
-  function reorder(info){ /* 3탭 조회 카드의 [남은 N병 재주문하기] → 2탭 프리필(응답 전체 필드 우선 · 없으면 조회 입력값 폴백) · 전부 수정 가능 */
+  function reorder(info){ /* 3탭 조회 카드의 [남은 N병 주문하기] → 2탭 프리필(응답 전체 필드 우선 · 없으면 조회 입력값 폴백) · 전부 수정 가능 */
     if(isFirst)return;
     info=info||{};
     var o=info.order||{},q=info.query||{},byTx=!!q.byTx;
@@ -2774,9 +2774,9 @@ function card(o){
     sb.appendChild(ul);
   }
   s.appendChild(sb);
-  /* v18 — 남은 수량이 있으면 눈에 띄는 [남은 N병 재주문하기] 버튼(2탭으로 프리필 이동) · 남은 0이면 '전체 수량 배송 완료' 표시 */
+  /* v18 — 남은 수량이 있으면 눈에 띄는 [남은 N병 주문하기] 버튼(2탭으로 프리필 이동) · 남은 0이면 '전체 수량 배송 완료' 표시 */
   if(rem>0){
-    var rb=el('button','btn reorder','남은 '+rem.toLocaleString()+'병 재주문하기');
+    var rb=el('button','btn reorder','남은 '+rem.toLocaleString()+'병 주문하기');
     rb.type='button';rb.id='reorder-'+String(o.orderNo||'').replace(/[^A-Za-z0-9-]/g,'');
     rb.setAttribute('data-order',o.orderNo||'');
     rb.onclick=function(){startReorder(o)};
@@ -2792,7 +2792,7 @@ function card(o){
   }
   return s;
 }
-/* ═══════════ v19 — 조회 결과 카드의 [남은 N병 재주문하기]: 3탭 안 전용 '초심플 잔여 수량 배송 신청' 화면 ═══════════
+/* ═══════════ v19 — 조회 결과 카드의 [남은 N병 주문하기]: 3탭 안 전용 '초심플 잔여 수량 배송 신청' 화면 ═══════════
  * 받는 분 이름 · 연락처 · 배송지 · 배송받을 수량 4가지만. 지갑주소·TxID·금액·USDT·시세·QR·규약은 화면에 없습니다.
  * 신청 버튼 1번 → 내부에서 quote(시세 서명) → order(agency_3070 · 같은 TxID 분할배송) 자동 연속 호출 · 추가 송금 없음. */
 var lastLookup=null;

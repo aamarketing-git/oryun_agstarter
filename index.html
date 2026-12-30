@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<!-- 오륜미네랄 대리점 통합 주문서 v22 (2026-12-30) · 3탭 주문·배송 조회 카드의 [남은 N병 주문하기] 버튼 문구 변경(재주문하기 → 주문하기) -->
+<!-- 오륜미네랄 대리점 통합 주문서 v23 (2026-12-30) · 3탭 공통 접히는 사용자 팁(1~4단계 · 기본 닫힘) 추가 -->
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
 <title>오륜미네랄 대리점 통합 주문서</title>
@@ -11,7 +11,7 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="오륜미네랄 대리점 통합 주문서">
 <meta property="og:description" content="오륜미네랄 대리점 자격 취득 및 재주문 통합 주문서입니다.">
-<meta property="og:image" content="https://oryunagstarter.vercel.app/og-luxury.jpg?v=22">
+<meta property="og:image" content="https://oryunagstarter.vercel.app/og-luxury.jpg?v=23">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -268,6 +268,34 @@ section.card[data-sec]>h2 .ht{display:inline-block;vertical-align:middle;max-wid
 #simple label.f .sn[data-sn="4"]{--sn:#1B6B3F;--sn-hi:#2B9059}
 /* ═══════ v21: 3탭 조회 카드 대리점 축하 이미지·문구 삭제 · [대리점 재주문 탭으로 가기] 보조 버튼 ═══════ */
 .ord .reorderTab{margin-top:10px}
+/* ═══════ v23: 접히는 사용자 팁 (기본 닫힘 · 1~4단계) ═══════ */
+#userTips.tips{margin:0 0 14px;border:1px solid #d8c6ec;border-radius:14px;background:linear-gradient(160deg,#fffdf8 0%,#f7f1fc 100%);box-shadow:0 3px 12px rgba(65,26,68,.06);overflow:hidden}
+#userTips>summary{display:flex;align-items:center;gap:8px;padding:13px 14px;min-height:48px;list-style:none;cursor:pointer;color:#411a44;font-size:14px;font-weight:800;line-height:1.4;letter-spacing:-.01em;user-select:none}
+#userTips>summary::-webkit-details-marker{display:none}
+#userTips>summary::marker{content:""}
+#userTips>summary:active{background:#f2e9fb}
+#userTips>summary:focus-visible{outline:3px solid #5B2D8E;outline-offset:-3px;border-radius:14px}
+#userTips .tipIco{flex:none;font-size:17px;line-height:1}
+#userTips .tipTtl{flex:1;min-width:0}
+#userTips .tipTtl small{font-size:12.5px;font-weight:700;color:#6b2f6e}
+#userTips .tipChev{flex:none;display:inline-block;width:24px;text-align:center;font-size:20px;line-height:1;font-weight:800;color:#5B2D8E;transform:rotate(0deg);transition:transform .2s ease}
+#userTips[open] .tipChev{transform:rotate(180deg)}
+#userTips[open]>summary{border-bottom:1px dashed #d8c6ec}
+#userTips .tipList{list-style:none;margin:0;padding:4px 14px 12px}
+#userTips .tipList li{padding:11px 0;border-top:1px solid #eee4f6}
+#userTips .tipList li:first-child{border-top:0}
+#userTips[open] .tipList{animation:tipIn .22s ease}
+@keyframes tipIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+#userTips .tipHead{display:flex;flex-wrap:wrap;align-items:center;gap:4px 7px}
+#userTips .tipNo{flex:none;display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 30% 24%,#8248C2 0%,#5B2D8E 74%);color:#fff;font-size:13px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+#userTips .tipHead strong{font-size:14px;font-weight:800;color:#261d27;line-height:1.4;letter-spacing:-.01em}
+#userTips .tipTab{display:inline-block;padding:2px 8px;border-radius:999px;border:1px solid #d8c6ec;background:#ede4f7;color:#5B2D8E;font-size:11.5px;font-weight:800;line-height:1.45;white-space:nowrap}
+#userTips .tipDesc{margin:5px 0 0 29px;font-size:13.5px;line-height:1.5;font-weight:600;color:#4a4055;letter-spacing:-.01em}
+#userTips .tipArr{color:#5B2D8E;font-weight:800;margin-right:2px}
+#userTips .tipFree{font-weight:800;color:#5B2D8E}
+@media(max-width:360px){#userTips>summary{padding:12px 12px;font-size:13.5px}#userTips .tipList{padding:4px 12px 10px}#userTips .tipDesc{margin-left:0;font-size:13px}}
+@media(prefers-reduced-motion:reduce){#userTips .tipChev{transition:none}#userTips[open] .tipList{animation:none}}
+body.v19simple #userTips{display:none}
 
 </style>
 </head>
@@ -283,6 +311,28 @@ section.card[data-sec]>h2 .ht{display:inline-block;vertical-align:middle;max-wid
   </div>
 </div></header>
 <main class="wrap">
+  <!-- ═══════════ v23 · 접히는 사용자 팁 (1~4단계 · 기본 닫힘 · 3탭 공통) ═══════════ -->
+  <details class="tips" id="userTips">
+    <summary><span class="tipIco" aria-hidden="true">💡</span><span class="tipTtl">사용자 팁 <small>(주문·조회·남은 수량 1~4단계)</small></span><span class="tipChev" aria-hidden="true">▾</span></summary>
+    <ol class="tipList">
+      <li>
+        <div class="tipHead"><span class="tipNo">1</span><strong>처음 대리점 되기</strong><span class="tipTab">1탭 · 자격 취득(1,000만)</span></div>
+        <p class="tipDesc"><span class="tipArr" aria-hidden="true">→</span> 수량(기본 200병, 분할 배송 가능) 적고 입금 후 주문서 제출</p>
+      </li>
+      <li>
+        <div class="tipHead"><span class="tipNo">2</span><strong>내 주문·남은 수량 확인</strong><span class="tipTab">3탭 · 주문·배송 조회</span></div>
+        <p class="tipDesc"><span class="tipArr" aria-hidden="true">→</span> 이름·연락처 또는 TxID로 조회 (주문확인, 배송여부, 송장번호, 남은 개수 확인 가능)</p>
+      </li>
+      <li>
+        <div class="tipHead"><span class="tipNo">3</span><strong>남은 수량 받기</strong><span class="tipTab">3탭 · 주문·배송 조회</span></div>
+        <p class="tipDesc"><span class="tipArr" aria-hidden="true">→</span> '남은 N병 주문하기' 누르고 이름·연락처·배송지·수량만 확인해 신청 <b class="tipFree">(추가 송금 없음)</b></p>
+      </li>
+      <li>
+        <div class="tipHead"><span class="tipNo">4</span><strong>더 사기</strong><span class="tipTab">2탭 · 대리점 재주문(100만)</span></div>
+        <p class="tipDesc"><span class="tipArr" aria-hidden="true">→</span> 다 받았거나 추가 구매 시 새 TxID로 20병 단위 재주문</p>
+      </li>
+    </ol>
+  </details>
   <div id="setup" class="note" hidden><strong>미리보기 상태입니다.</strong> 수량과 금액은 눌러 볼 수 있지만, config.js에 Apps Script 웹 앱 주소를 넣어야 주문이 접수됩니다.</div>
   <section class="card" id="loadErr" hidden><p class="err" id="loadMsg"></p><button type="button" class="btn line" id="reload">다시 불러오기</button></section>
 

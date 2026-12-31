@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<!-- 오륜미네랄 대리점 통합 주문서 v24 (2026-12-31) · 운영 표기 정리 -->
+<!-- 오륜미네랄 대리점 통합 주문서 v25 (2026-12-31) · 대금 송금 금액 표기 통일 -->
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
 <title>오륜미네랄 대리점 통합 주문서</title>
@@ -11,7 +11,7 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="오륜미네랄 대리점 통합 주문서">
 <meta property="og:description" content="오륜미네랄 대리점 자격 취득 및 재주문 통합 주문서입니다.">
-<meta property="og:image" content="https://oryunagstarter.vercel.app/og-luxury.jpg?v=24">
+<meta property="og:image" content="https://oryunagstarter.vercel.app/og-luxury.jpg?v=25">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -372,7 +372,7 @@ body.v19simple #userTips{display:none}
       <span class="unit"><input type="text" inputmode="numeric" id="aKrw" autocomplete="off"><i>원</i></span>
       <p class="help" id="aUnitHelp" role="status"></p><br>
       <div class="sum"><dl><dt>수량</dt><dd id="aSQty">–</dd><dt>총 주문 금액</dt><dd id="aSKrw">–</dd><dt id="aRLabel">적용 시세</dt><dd id="aSRate">–</dd></dl>
-        <div class="total"><span id="aSLabel">미네랄 주문 금액 (300만 원)</span><strong id="aSUsdt">–<small>USDT</small></strong><em class="tsub" id="aSKrw30">–</em></div>
+        <div class="total"><span id="aSLabel">미네랄 대금 송금 금액 (300만 원)</span><strong id="aSUsdt">–<small>USDT</small></strong><em class="tsub" id="aSKrw30">–</em></div>
         <div class="split" id="aSplitBox">
           <div class="sr"><span class="sl"><span id="aSStakeLabel">본인 DM 스테이킹</span> <span class="sub" id="aSplitSub">(700만 원 · 미네랄 대금 송금 X)</span></span><strong id="aSStakeUsdt">–<small>USDT</small></strong></div>
           <p class="snote" id="aSplitNote">700만원은 본인 지갑에 직접 스테이킹하시고, 아래에 그 주소만 입력해 주세요.</p>
@@ -478,7 +478,7 @@ body.v19simple #userTips{display:none}
       <span class="unit"><input type="text" inputmode="numeric" id="bKrw" autocomplete="off"><i>원</i></span>
       <p class="help" id="bUnitHelp" role="status"></p><br>
       <div class="sum"><dl><dt>수량</dt><dd id="bSQty">–</dd><dt>총 주문 금액</dt><dd id="bSKrw">–</dd><dt id="bRLabel">적용 시세</dt><dd id="bSRate">–</dd></dl>
-        <div class="total"><span id="bSLabel">미네랄 주문 금액 (30만 원)</span><strong id="bSUsdt">–<small>USDT</small></strong><em class="tsub" id="bSKrw30">–</em></div>
+        <div class="total"><span id="bSLabel">미네랄 대금 송금 금액 (30만 원)</span><strong id="bSUsdt">–<small>USDT</small></strong><em class="tsub" id="bSKrw30">–</em></div>
         <div class="split" id="bSplitBox">
           <div class="sr"><span class="sl"><span id="bSStakeLabel">본인 DM 스테이킹</span> <span class="sub" id="bSplitSub">(70만 원 · 미네랄 대금 송금 X)</span></span><strong id="bSStakeUsdt">–<small>USDT</small></strong></div>
           <p class="snote" id="bSplitNote">70만원은 본인 지갑에 직접 스테이킹하시고, 아래에 그 주소만 입력해 주세요.</p>
@@ -2360,7 +2360,7 @@ function Panel(prefix,mode){
     E('SKrw').textContent=won(krw);
     E('SRate').textContent=r?'1 USDT = '+won(r):'시세 확인 전';E('RLabel').textContent=quote?'확정한 시세':'적용 시세';
     var ut=r?usdt(krw,r):0,k30=Math.round(krw*0.3),k70=krw-k30,u30=r?usdt(k30,r):0,u70=r?usdt(k70,r):0;
-    E('SLabel').textContent=(quote?'확정된 미네랄 주문 금액 ('+man(k30).replace(' ','')+')':'미네랄 주문 금액 ('+man(k30)+')');
+    E('SLabel').textContent=(quote?'확정된 미네랄 대금 송금 금액 ('+man(k30).replace(' ','')+')':'미네랄 대금 송금 금액 ('+man(k30)+')');
     E('SUsdt').firstChild.nodeValue=r?tether(u30):'– ';
     E('SKrw30').textContent=won(k30)+' 상당';
     E('SStakeLabel').textContent='본인 DM 스테이킹';
@@ -2411,7 +2411,7 @@ function Panel(prefix,mode){
   }
   E('LockBtn').onclick=relock;E('ReBtn').onclick=relock;E('ReBtn2').onclick=relock;
   E('CpAddr').onclick=function(){copy(cfg.wallet,'입금 주소를')};
-  E('CpAmt').onclick=function(){var k30=Math.round(qty*cfg.unitPrice*0.3);copy(String(usdt(k30,quote.rate)),'미네랄 주문 금액을')};
+  E('CpAmt').onclick=function(){var k30=Math.round(qty*cfg.unitPrice*0.3);copy(String(usdt(k30,quote.rate)),'미네랄 대금 송금 금액을')};
 
   /* v17 — 1탭 아래 '희망 배송 수량(병)' : 1 ~ 총 주문 수량 자유 정수(엔터·포커스 아웃에도 그대로 유지) · −/+ 10병 단위 · 빠른 선택(200/400/600병)은 총 주문 수량 */
   function shipMsg(){return '희망 배송 수량은 1병 이상, 총 주문 수량('+qty.toLocaleString()+'병) 이하로 입력해 주세요.'}
@@ -2629,7 +2629,7 @@ function Panel(prefix,mode){
     $('okNo').textContent=j.orderNo;
     var dq=(j.qty!=null?j.qty:data.qty);
     var dship=(j.shipQty!=null?Number(j.shipQty):(data&&data.shipQty!=null?Number(data.shipQty):dq));
-    $('okSum').textContent=(split&&!isFirst)?dq.toLocaleString()+'병 · 분할배송 (원 주문 '+split.orderNo+')':dq.toLocaleString()+'병 · 미네랄 주문 금액 '+won(okK)+' · '+tether(okU)+' USDT'+(isFirst&&dship<dq?' · 이번 배송 '+dship.toLocaleString()+'병':'');
+    $('okSum').textContent=(split&&!isFirst)?dq.toLocaleString()+'병 · 분할배송 (원 주문 '+split.orderNo+')':dq.toLocaleString()+'병 · 미네랄 대금 송금 금액 '+won(okK)+' · '+tether(okU)+' USDT'+(isFirst&&dship<dq?' · 이번 배송 '+dship.toLocaleString()+'병':'');
     if(isFirst){
       /* v15 — 자격 취득 완료 축하 배너 (제목·본문) */
       show('congrats',true);$('doneTitle').hidden=true;$('doneTitle').textContent='';
